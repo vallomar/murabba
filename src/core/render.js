@@ -1,0 +1,95 @@
+// SVG renderer: themes, cell styles and an optional build-up animation.
+
+export const THEMES = {
+  lapis:   { name: 'Lapis & Gold', bg: '#0d2252', palette: ['#e9c46a'], frame: '#e9c46a' },
+  zellige: { name: 'Zellige', bg: '#f5f0e6', palette: ['#0f5c78', '#1b8a6b', '#c8553d', '#1d3557', '#d4a017'], frame: '#1d3557' },
+  ink:     { name: 'Ink & Paper', bg: '#f3ead7', palette: ['#1c1917'], frame: '#1c1917' },
+  desert:  { name: 'Sahara Night', bg: '#170f22', palette: ['#f4a261', '#e76f51', '#f4a261', '#e76f51', '#ffd29d'], frame: '#ffd29d' },
+  emerald: { name: 'Emerald', bg: '#062a22', palette: ['#7ee0b5', '#c9f2df'], frame: '#c9f2df' },
+  neon:    { name: 'Neon', bg: '#07060f', palette: ['#ff3cac', '#9d6bff', '#2bb3ff', '#00f5d4', '#ffe66d'], frame: '#9d6bff', glow: true },
+  terra:   { name: 'Terracotta', bg: '#e8d5b7', palette: ['#8a3b12', '#b5541c'], frame: '#5c2a0e' },
+  mono:    { name: 'Mono', bg: '#ffffff', palette: ['#000000'], frame: '#000000' },
+};
+
+export const STYLES = ['solid', 'tile', 'dot', 'outline'];
+
+const f = (n) => +n.toFixed(3);
+
+function shape(c, style) {
+  const { x, y, s } = c;
+  switch (style) {
+    case 'tile': {
+      const g = s * 0.1;
+      return `<rect x="${f(x + g)}" y="${f(y + g)}" width="${f(s - 2 * g)}" height="${f(s - 2 * g)}" rx="${f(s * 0.14)}"/>`;
+    }
+    case 'dot':
+      return `<circle cx="${f(x + s / 2)}" cy="${f(y + s / 2)}" r="${f(s * 0.42)}"/>`;
+    case 'outline': {
+      const g = s * 0.16;
+      return `<rect x="${f(x + g)}" y="${f(y + g)}" width="${f(s - 2 * g)}" height="${f(s - 2 * g)}" fill="none" stroke-width="${f(s * 0.12)}"/>`;
+    }
+    default: { // solid — a little overlap hides anti-aliasing seams between cells
+      const o = s * 0.04;
+      return `<rect x="${f(x - o)}" y="${f(y - o)}" width="${f(s + 2 * o)}" height="${f(s + 2 * o)}"/>`;
+    }
+  }
+}
+
+/**
+ * @param comp   output of compose()
+ * @param opts   { theme, style, animate, margin, background, px }
+ */
+export function renderSVG(comp, opts = {}) {
+  const theme = typeof opts.theme === 'object' ? opts.theme : THEMES[opts.theme] || THEMES.lapis;
+  const style = STYLES.includes(opts.style) ? opts.style : 'solid';
+  const animate = !!opts.animate;
+  const background = opts.background !== false;
+  const [W, H] = comp.size;
+  const [ox, oy] = comp.origin || [0, 0];
+  const m = opts.margin ?? Math.max(2, Math.round(Math.max(W, H) * 0.06));
+  const vb = [ox - m, oy - m, W + 2 * m, H + 2 * m];
+  const px = opts.px || 1024;
+  const width = px, height = Math.round(px * vb[3] / vb[2]);
+
+  // group by colour
+  const byColor = new Map();
+  const cx = ox + W / 2, cy = oy + H / 2;
+  const maxD = Math.hypot(W / 2, H / 2) || 1;
+  for (const c of comp.cells) {
+    const color = c.g === 99 ? theme.frame : theme.palette[c.g % theme.palette.length];
+    if (!byColor.has(color)) byColor.set(color, []);
+    byColor.get(color).push(c);
+  }
+
+  const parts = [];
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(' ')}" width="${width}" height="${height}" shape-rendering="geometricPrecision">`);
+  const defs = [];
+  if (theme.glow) defs.push(`<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f(Math.max(W, H) * 0.004 + 0.15)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+  if (animate) {
+    defs.push(`<style>.k>*{opacity:0;transform-box:fill-box;transform-origin:center;animation:k .7s cubic-bezier(.2,.8,.2,1.2) forwards}@keyframes k{from{opacity:0;transform:scale(.2) rotate(45deg)}to{opacity:1;transform:none}}</style>`);
+  }
+  if (defs.length) parts.push(`<defs>${defs.join('')}</defs>`);
+  if (background) parts.push(`<rect x="${f(vb[0])}" y="${f(vb[1])}" width="${f(vb[2])}" height="${f(vb[3])}" fill="${theme.bg}"/>`);
+
+  for (const [color, cells] of byColor) {
+    if (style === 'solid' && !animate) {
+      // one path per colour: adjacent squares are filled together, so no seams at all
+      const d = cells.map((c) => `M${f(c.x)} ${f(c.y)}h${f(c.s)}v${f(c.s)}h${f(-c.s)}z`).join('');
+      parts.push(`<path fill="${color}"${theme.glow ? ' filter="url(#glow)"' : ''} d="${d}"/>`);
+      continue;
+    }
+    const paint = style === 'outline' ? `stroke="${color}"` : `fill="${color}"`;
+    parts.push(`<g ${paint}${theme.glow ? ' filter="url(#glow)"' : ''}${animate ? ' class="k"' : ''}>`);
+    for (const c of cells) {
+      let el = shape(c, style);
+      if (animate) {
+        const d = Math.hypot(c.x + c.s / 2 - cx, c.y + c.s / 2 - cy) / maxD;
+        el = el.replace('/>', ` style="animation-delay:${(d * 1.6).toFixed(2)}s"/>`);
+      }
+      parts.push(el);
+    }
+    parts.push('</g>');
+  }
+  parts.push('</svg>');
+  return parts.join('');
+}

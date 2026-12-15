@@ -1,0 +1,15 @@
+{
+  "name": "murabba",
+  "version": "1.0.0",
+  "description": "Square Kufic logo generator — turn any Arabic or English word into geometric calligraphy (SVG/PNG/animated).",
+  "type": "module",
+  "bin": { "murabba": "cli.js" },
+  "exports": { ".": "./src/core/index.js" },
+  "files": ["src/core", "cli.js"],
+  "scripts": { "test": "node --test", "gallery": "node scripts/gallery.mjs" },
+  "keywords": ["kufic", "arabic", "calligraphy", "logo", "generator", "svg", "generative-art", "typography", "islamic-art"],
+  "author": "Omar (vallomar)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/vallomar/murabba.git" },
+  "engines": { "node": ">=18" }
+}

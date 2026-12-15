@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murabba — Square Kufic logo generator</title>
+  <meta name="description" content="Type a word in Arabic or English and get a square Kufic logo: recursive geometric calligraphy, 8 themes, SVG/PNG/animated export. Free and open source.">
+  <meta property="og:title" content="Murabba — Square Kufic logo generator">
+  <meta property="og:description" content="Turn any word into geometric square Kufic calligraphy. Export SVG, PNG or animated SVG.">
+  <meta property="og:image" content="docs/social.png">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" href="docs/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <strong>Murabba</strong>
+        <small data-i18n="tagline">Square Kufic logo generator</small>
+      </span>
+    </a>
+    <nav class="top-actions">
+      <button class="ghost" id="langBtn" type="button">العربية</button>
+      <a class="ghost star" href="https://github.com/vallomar/murabba" target="_blank" rel="noopener">★ <span data-i18n="star">Star on GitHub</span></a>
+    </nav>
+  </header>
+
+  <main class="app">
+    <aside class="panel" aria-label="Controls">
+      <label class="field">
+        <span data-i18n="text">Your word</span>
+        <input id="text" type="text" dir="auto" value="عمر" maxlength="60" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="chips" id="examples"></div>
+
+      <div class="field">
+        <span data-i18n="layout">Layout</span>
+        <div class="seg" id="layout">
+          <button data-v="square" data-i18n="square">Square</button>
+          <button data-v="band" data-i18n="band">Line</button>
+          <button data-v="mirror" data-i18n="mirror">Mirror</button>
+          <button data-v="tile" data-i18n="tile">Pattern</button>
+        </div>
+      </div>
+
+      <label class="field" id="depthField">
+        <span><span data-i18n="depth">Recursion</span> <output id="depthOut">3</output></span>
+        <input id="depth" type="range" min="1" max="5" value="3">
+      </label>
+
+      <label class="field">
+        <span><span data-i18n="kashida">Kashida stretch</span> <output id="kashOut">auto</output></span>
+        <input id="kashida" type="range" min="0" max="60" value="24">
+      </label>
+
+      <div class="field">
+        <span data-i18n="theme">Theme</span>
+        <div class="swatches" id="themes"></div>
+      </div>
+
+      <div class="field">
+        <span data-i18n="style">Cells</span>
+        <div class="seg" id="style">
+          <button data-v="solid" data-i18n="solid">Solid</button>
+          <button data-v="tile" data-i18n="tiles">Tiles</button>
+          <button data-v="dot" data-i18n="dots">Dots</button>
+          <button data-v="outline" data-i18n="outline">Outline</button>
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label><input type="checkbox" id="frame" checked> <span data-i18n="frame">Frame</span></label>
+        <label><input type="checkbox" id="animate" checked> <span data-i18n="animate">Animate</span></label>
+      </div>
+
+      <button class="primary wide" id="shuffle" type="button">🎲 <span data-i18n="surprise">Surprise me</span></button>
+    </aside>
+
+    <section class="stage">
+      <div class="canvas" id="canvas" aria-live="polite"></div>
+      <p class="hint" id="hint"></p>
+      <div class="exports">
+        <button class="primary" id="dlSvg" type="button">⬇ SVG</button>
+        <button id="dlPng" type="button">⬇ PNG</button>
+        <button id="dlAnim" type="button">⬇ <span data-i18n="animsvg">Animated SVG</span></button>
+        <button id="copySvg" type="button" data-i18n="copy">Copy SVG</button>
+        <button id="share" type="button">🔗 <span data-i18n="share">Share link</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot">Made with ♥ in Nouakchott · free & open source</span>
+    · <a href="https://github.com/vallomar/murabba" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

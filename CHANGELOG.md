@@ -1,0 +1,11 @@
+# Changelog
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- Square Kufic glyph set for the full Arabic alphabet with contextual joining forms, plus the lam-alef ligature, Latin A–Z and digits.
+- Automatic kashida that stretches joins to fill a composition.
+- Layouts: recursive square pinwheel, line, mirror and seamless pattern.
+- 8 themes and 4 cell styles (solid, zellige tiles, dots, outline).
+- Export to SVG, 2048 px PNG and animated SVG, with shareable links.
+- Arabic and English interface, and a `murabba` CLI.

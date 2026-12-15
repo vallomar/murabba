@@ -1,0 +1,128 @@
+// Turns text into a "band": a HEIGHT-row boolean matrix of square Kufic cells.
+// Handles Arabic joining forms, lam-alef, right-to-left order, and mixed Latin runs.
+
+import { ARABIC, LATIN, HEIGHT, BASELINE, RIGHT_JOINING, NON_JOINING, toMatrix } from './glyphs.js';
+
+const ARABIC_RE = /[؀-ۿ]/;
+const DIACRITICS = /[ً-ٰٟۖ-ۭ]/g;
+const ALEFS = new Set(['ا', 'أ', 'إ', 'آ', 'ٱ']);
+const WORD_GAP = 3;
+
+/** Split into tokens: lam+alef becomes one token, diacritics removed. */
+export function tokenize(text) {
+  const chars = [...text.normalize('NFC').replace(DIACRITICS, '')];
+  const out = [];
+  for (let i = 0; i < chars.length; i++) {
+    if (chars[i] === 'ل' && ALEFS.has(chars[i + 1])) { out.push('لا'); i++; continue; }
+    out.push(chars[i]);
+  }
+  return out;
+}
+
+const isArabic = (t) => t in ARABIC;
+const joinsNext = (t) => isArabic(t) && !RIGHT_JOINING.has(t) && !NON_JOINING.has(t);
+const joinsPrev = (t) => isArabic(t) && !NON_JOINING.has(t);
+
+/** Arabic contextual forms for a run of tokens in logical order. */
+export function arabicForms(tokens) {
+  return tokens.map((t, i) => {
+    if (!isArabic(t)) return null;
+    const prev = tokens[i - 1], next = tokens[i + 1];
+    const p = prev !== undefined && joinsNext(prev) && joinsPrev(t);
+    const n = next !== undefined && joinsNext(t) && joinsPrev(next);
+    return p && n ? 'med' : p ? 'fin' : n ? 'ini' : 'iso';
+  });
+}
+
+/**
+ * Build visual-order items for one text.
+ * item = { kind: 'glyph', m: matrix, joinLeft: bool } | { kind: 'space' }
+ * joinLeft means the item connects to the item on its LEFT via the baseline.
+ */
+export function layoutItems(text) {
+  const tokens = tokenize(text.trim());
+  const rtl = tokens.some((t) => ARABIC_RE.test(t));
+  const forms = arabicForms(tokens);
+
+  // Logical items
+  const logical = tokens.map((t, i) => {
+    if (/\s/.test(t)) return { kind: 'space' };
+    if (isArabic(t)) {
+      return { kind: 'glyph', rtl: true, m: toMatrix(ARABIC[t][forms[i]]),
+               joinNext: forms[i] === 'ini' || forms[i] === 'med', token: t };
+    }
+    const g = LATIN[t.toUpperCase()];
+    if (!g) return null; // unsupported character: skipped
+    return { kind: 'glyph', rtl: false, m: toMatrix(g), joinNext: false, token: t };
+  }).filter(Boolean);
+
+  if (!rtl) return logical.map((it) => ({ ...it, joinLeft: false }));
+
+  // RTL paragraph: reverse, but keep Latin runs left-to-right.
+  const runs = [];
+  for (const it of logical) {
+    const latin = it.kind === 'glyph' && !it.rtl;
+    const last = runs[runs.length - 1];
+    if (last && last.latin === latin && latin) last.items.push(it);
+    else runs.push({ latin, items: [it] });
+  }
+  const visual = [];
+  for (const run of runs.reverse()) {
+    if (run.latin) visual.push(...run.items);
+    else visual.push(...run.items.slice().reverse());
+  }
+  // In visual order an Arabic glyph that joins its next (logical) letter connects leftwards.
+  return visual.map((it) => ({ ...it, joinLeft: it.kind === 'glyph' && it.rtl && it.joinNext }));
+}
+
+/**
+ * Text -> { w, h, cells: boolean[h][w] } (no padding).
+ * opts.minWidth: stretch the joins with kashida (extra baseline cells), like a
+ * calligrapher would, until the band is at least this many cells wide.
+ */
+export function band(text, opts = {}) {
+  const items = layoutItems(text);
+  const joins = items.filter((it, i) => it.kind === 'glyph' && items[i + 1]?.joinLeft).length;
+  let natural = 0;
+  items.forEach((it, i) => {
+    natural += it.kind === 'space' ? WORD_GAP : it.m[0].length + (items[i + 1]?.kind === 'glyph' ? 1 : 0);
+  });
+  const extra = opts.minWidth && joins ? Math.max(0, opts.minWidth - natural) : 0;
+  let joinIdx = 0;
+  const cols = []; // each col = boolean[HEIGHT]
+  const empty = () => new Array(HEIGHT).fill(false);
+  items.forEach((it, i) => {
+    if (it.kind === 'space') { for (let k = 0; k < WORD_GAP; k++) cols.push(empty()); return; }
+    const w = it.m[0].length;
+    for (let x = 0; x < w; x++) cols.push(it.m.map((row) => row[x]));
+    const next = items[i + 1];
+    if (next && next.kind === 'glyph') {
+      let n = 1;
+      const joined = next.joinLeft; // the glyph on the right connects leftwards to this one
+      if (joined && extra) {
+        // spread the extra cells as evenly as possible across all joins
+        n += Math.floor(extra * (joinIdx + 1) / joins) - Math.floor(extra * joinIdx / joins);
+        joinIdx++;
+      }
+      for (let k = 0; k < n; k++) {
+        const c = empty();
+        if (joined) c[BASELINE] = true;
+        cols.push(c);
+      }
+    }
+  });
+  const w = cols.length;
+  const cells = Array.from({ length: HEIGHT }, (_, y) => cols.map((c) => c[y]));
+  return { w, h: HEIGHT, cells };
+}
+
+/** Return a copy padded with `p` empty cells on every side. */
+export function pad(b, p = 1) {
+  const w = b.w + 2 * p, h = b.h + 2 * p;
+  const cells = Array.from({ length: h }, (_, y) =>
+    Array.from({ length: w }, (_, x) => {
+      const sx = x - p, sy = y - p;
+      return sy >= 0 && sy < b.h && sx >= 0 && sx < b.w ? b.cells[sy][sx] : false;
+    }));
+  return { w, h, cells };
+}
