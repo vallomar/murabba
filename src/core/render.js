@@ -14,6 +14,7 @@ export const THEMES = {
 export const STYLES = ['solid', 'tile', 'dot', 'outline'];
 
 const f = (n) => +n.toFixed(3);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function shape(c, style) {
   const { x, y, s } = c;
@@ -37,7 +38,9 @@ function shape(c, style) {
 
 /**
  * @param comp   output of compose()
- * @param opts   { theme, style, animate, margin, background, px }
+ * @param opts   { theme, style, animate, margin, background, px, title }
+ *               title: accessible name for screen readers; defaults to the
+ *               composed text, pass false to leave it out.
  */
 export function renderSVG(comp, opts = {}) {
   const theme = typeof opts.theme === 'object' ? opts.theme : THEMES[opts.theme] || THEMES.lapis;
@@ -62,7 +65,9 @@ export function renderSVG(comp, opts = {}) {
   }
 
   const parts = [];
-  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(' ')}" width="${width}" height="${height}" shape-rendering="geometricPrecision">`);
+  const title = opts.title === false ? '' : (opts.title ?? comp.text ?? '');
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(' ')}" width="${width}" height="${height}" shape-rendering="geometricPrecision"${title ? ' role="img"' : ''}>`);
+  if (title) parts.push(`<title>${esc(title)}</title>`);
   const defs = [];
   if (theme.glow) defs.push(`<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f(Math.max(W, H) * 0.004 + 0.15)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
   if (animate) {

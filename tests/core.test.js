@@ -89,3 +89,11 @@ test('Persian and Urdu letters are supported', () => {
   assert.deepEqual(arabicForms([...'ژاله']), ['iso', 'iso', 'ini', 'fin']);
   assert.deepEqual(arabicForms([...'بے']), ['ini', 'fin']);
 });
+
+test('SVG carries an accessible title for screen readers', () => {
+  const svg = renderSVG(compose('  عمر '));
+  assert.match(svg, /^<svg[^>]* role="img"[^>]*><title>عمر<\/title>/);
+  assert.match(renderSVG(compose('A'), { title: 'Tom & "Jerry" <3' }), /<title>Tom &amp; &quot;Jerry&quot; &lt;3<\/title>/);
+  const bare = renderSVG(compose('عمر'), { title: false });
+  assert.ok(!bare.includes('<title>') && !bare.includes('role='));
+});

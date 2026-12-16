@@ -141,7 +141,7 @@ function surprise() {
 
 function brandMark() {
   const svg = renderSVG(compose('مربع', { layout: 'square', depth: 2, frame: false, kashida: 24 }),
-    { theme: 'lapis', style: 'solid', margin: 1, px: 88 });
+    { theme: 'lapis', style: 'solid', margin: 1, px: 88, title: false });
   $('brandMark').innerHTML = svg;
 }
 

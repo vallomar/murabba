@@ -79,6 +79,10 @@ function finish(cells, W, H, withFrame) {
  * @param {{layout?: 'square'|'band'|'mirror'|'tile', depth?: number, frame?: boolean}} opts
  */
 export function compose(text, opts = {}) {
+  return { ...build(text, opts), text: String(text).trim() };
+}
+
+function build(text, opts) {
   const { layout = 'square', depth = 2, frame: withFrame = true, kashida = 'auto' } = opts;
   const square = layout === 'square' || layout === 'tile';
   const minWidth = kashida === 'auto' ? (square ? 24 : 0) : Number(kashida) || 0;
