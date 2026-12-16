@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

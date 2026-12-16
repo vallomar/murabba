@@ -43,7 +43,7 @@ is real vector art you can put on a logo, a t-shirt, a mosque poster, a wedding 
 
 ## Features
 
-- ✍️ **Real Arabic shaping.** Contextual letter forms (initial, medial, final, isolated), the لا ligature, right-to-left layout, and mixed Arabic + Latin text.
+- ✍️ **Real Arabic shaping.** Contextual letter forms (initial, medial, final, isolated), the لا ligature, right-to-left layout, and mixed Arabic + Latin text. Persian and Urdu letters work too.
 - 🪄 **Automatic kashida.** Joins are stretched the way a calligrapher would, so short words still fill the square.
 - 🌀 **Recursive compositions.** The word spirals into smaller copies of itself down to a concentric-square centre.
 - 🧩 **4 layouts.** Square, Line, Mirror, and a seamless Pattern for backgrounds and textiles.
@@ -126,7 +126,8 @@ a laser cutter, Minecraft blocks or an LED matrix.
 
 ## Roadmap
 
-- [ ] Persian and Urdu letters (پ چ ژ گ) and optional dots (*i'jam*)
+- [x] Persian and Urdu letters (پ چ ژ گ ی ٹ ڈ ڑ ں ہ ے)
+- [ ] Optional dots (*i'jam*)
 - [ ] Spiral and eight-point-star layouts
 - [ ] Hand-tune glyphs in an in-browser grid editor
 - [ ] Export as MP4 / GIF and as laser-cut DXF

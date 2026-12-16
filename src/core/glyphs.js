@@ -74,10 +74,22 @@ export const ARABIC = {
   'ء': all(S.hamza),
   'ـ': all(S.tatweel),
   'لا': all(S.lamAlef),
+
+  // Persian & Urdu letters. Without dots they share the rasm of a base letter,
+  // so they reuse its shapes (پ = ب, چ = ج, ژ = ز, ٹ = ت, ڈ = د, ڑ = ر).
+  'پ': pair(S.tooth, S.baIso), 'ٹ': pair(S.tooth, S.baIso),
+  'چ': pair(S.haIni, S.haIso),
+  'ژ': all(S.ra), 'ڑ': all(S.ra),
+  'ڈ': all(S.dal),
+  'ی': pair(S.tooth, S.yaIso), // Persian yeh (U+06CC), the common Persian/Urdu ی
+  'ں': pair(S.tooth, S.nunIso), // Urdu noon ghunna
+  'ہ': { ini: S.hehIni, med: S.hehMed, fin: S.hehIso, iso: S.hehIso }, // heh goal
+  'ۀ': all(S.hehIso),
+  'ے': all(S.yaIso), // Urdu yeh barree: only ever final or isolated
 };
 
 // Letters that never connect to the following letter.
-export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤة', 'لا']);
+export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀے', 'لا']);
 export const NON_JOINING = new Set(['ء']);
 
 // ---------------------------------------------------------------- Latin & digits

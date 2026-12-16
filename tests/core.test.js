@@ -79,3 +79,13 @@ test('empty or unsupported input does not crash', () => {
   assert.equal(compose('   ').empty, true);
   assert.equal(compose('☃☃').empty, true);
 });
+
+test('Persian and Urdu letters are supported', () => {
+  for (const ch of [...'پچژگیٹڈڑںہے']) assert.ok(ch in ARABIC, `${ch} missing`);
+  // every letter of these words has a glyph, so nothing is skipped
+  assert.equal(band('پارسی').w, band('بارسي').w);
+  assert.equal(band('اردو').w > 0, true);
+  // ژ and ے never join forwards, like ز and ى in final position
+  assert.deepEqual(arabicForms([...'ژاله']), ['iso', 'iso', 'ini', 'fin']);
+  assert.deepEqual(arabicForms([...'بے']), ['ini', 'fin']);
+});
