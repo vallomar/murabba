@@ -5,6 +5,7 @@
 ### Added
 - Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
 - Chinguetti theme, after the manuscript libraries of Chinguetti, Mauritania: dark ink and red ochre on aged paper.
+- The CLI now stops with a clear message on an unknown `--theme`, `--style` or `--layout`, or an out-of-range `--depth` or `--px`, instead of silently falling back.
 - Exported SVGs carry `role="img"` and a `<title>` with the word, for screen readers.
 
 ## [1.0.0] - 2026-12-15

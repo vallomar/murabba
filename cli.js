@@ -13,11 +13,25 @@ if (!text || args.includes('--help')) {
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--animate] [--px 1024]`);
   process.exit(text ? 0 : 1);
 }
+const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
+const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
+const oneOf = (name, value, allowed) => {
+  if (!allowed.includes(value)) fail(`unknown --${name} "${value}" (choose ${allowed.join(', ')})`);
+  return value;
+};
+const layout = oneOf('layout', opt('layout', 'square'), LAYOUTS);
+const theme = oneOf('theme', opt('theme', 'lapis'), Object.keys(THEMES));
+const style = oneOf('style', opt('style', 'solid'), STYLES);
+const depth = Number(opt('depth', 3));
+if (!Number.isInteger(depth) || depth < 1 || depth > 5) fail('--depth must be a whole number from 1 to 5');
+const px = Number(opt('px', 1024));
+if (!Number.isFinite(px) || px < 16 || px > 16384) fail('--px must be a number from 16 to 16384');
+
 const comp = compose(text, {
-  layout: opt('layout', 'square'), depth: +opt('depth', 3),
+  layout, depth,
   kashida: opt('kashida', 'auto'), frame: !args.includes('--no-frame'),
 });
 if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringify(text)); process.exit(1); }
 process.stdout.write(renderSVG(comp, {
-  theme: opt('theme', 'lapis'), style: opt('style', 'solid'), animate: args.includes('--animate'), px: +opt('px', 1024),
+  theme, style, animate: args.includes('--animate'), px,
 }) + '\n');

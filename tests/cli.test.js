@@ -1,0 +1,41 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const cli = fileURLToPath(new URL('../cli.js', import.meta.url));
+const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+
+test('cli writes an SVG to stdout', () => {
+  const r = run('عمر', '--theme', 'zellige', '--style', 'tile', '--depth', '2');
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(r.stdout.startsWith('<svg') && r.stdout.trimEnd().endsWith('</svg>'));
+  assert.match(r.stdout, /<title>عمر<\/title>/);
+});
+
+test('cli honours --px and --animate', () => {
+  const r = run('KUFI', '--px', '512', '--animate');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /width="512"/);
+  assert.match(r.stdout, /@keyframes/);
+});
+
+test('cli rejects unknown options with a helpful message', () => {
+  for (const [args, hint] of [
+    [['عمر', '--theme', 'purple'], /unknown --theme "purple".*lapis/],
+    [['عمر', '--style', 'blob'], /unknown --style/],
+    [['عمر', '--layout', 'circle'], /unknown --layout/],
+    [['عمر', '--depth', '9'], /--depth must be/],
+    [['عمر', '--px', 'big'], /--px must be/],
+  ]) {
+    const r = run(...args);
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stderr, hint);
+    assert.equal(r.stdout, '');
+  }
+});
+
+test('cli fails cleanly without supported letters or a word', () => {
+  assert.equal(run('☃').status, 1);
+  assert.equal(run().status, 1);
+});
