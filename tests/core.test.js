@@ -97,3 +97,13 @@ test('SVG carries an accessible title for screen readers', () => {
   const bare = renderSVG(compose('عمر'), { title: false });
   assert.ok(!bare.includes('<title>') && !bare.includes('role='));
 });
+
+test('every theme has a name and valid hex colours', () => {
+  const hex = /^#[0-9a-f]{6}$/i;
+  for (const [key, th] of Object.entries(THEMES)) {
+    assert.ok(th.name, `${key} has no name`);
+    for (const c of [th.bg, th.frame, ...th.palette]) assert.match(c, hex, `${key}: ${c}`);
+    assert.ok(th.palette.length >= 1);
+  }
+  assert.ok('chinguetti' in THEMES);
+});

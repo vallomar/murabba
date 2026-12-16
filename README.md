@@ -6,7 +6,7 @@
 
 **Type any word, Arabic or English, and watch it become square Kufic calligraphy.**
 
-Recursive geometric compositions · 8 themes · SVG / PNG / animated SVG · 100% in your browser
+Recursive geometric compositions · 9 themes · SVG / PNG / animated SVG · 100% in your browser
 
 [![CI](https://github.com/vallomar/murabba/actions/workflows/ci.yml/badge.svg)](https://github.com/vallomar/murabba/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/live%20demo-open-e9c46a)](https://vallomar.github.io/murabba/)
@@ -47,7 +47,7 @@ is real vector art you can put on a logo, a t-shirt, a mosque poster, a wedding 
 - 🪄 **Automatic kashida.** Joins are stretched the way a calligrapher would, so short words still fill the square.
 - 🌀 **Recursive compositions.** The word spirals into smaller copies of itself down to a concentric-square centre.
 - 🧩 **4 layouts.** Square, Line, Mirror, and a seamless Pattern for backgrounds and textiles.
-- 🎨 **8 themes × 4 cell styles.** Lapis & Gold, Zellige, Sahara Night, Neon and more, drawn as solid, tiles, dots or outline.
+- 🎨 **9 themes × 4 cell styles.** Lapis & Gold, Zellige, Sahara Night, Neon, Chinguetti and more, drawn as solid, tiles, dots or outline.
 - 🎬 **Animated SVG export.** The composition builds itself tile by tile. It works anywhere SVG does, including a GitHub README.
 - 🔗 **Shareable links.** Every design lives in the URL.
 - 🌍 **Arabic and English interface.**
@@ -80,7 +80,7 @@ node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
 | Option | Values | Default |
 |---|---|---|
 | `--layout` | `square` · `band` · `mirror` · `tile` | `square` |
-| `--theme` | `lapis` · `zellige` · `ink` · `desert` · `emerald` · `neon` · `terra` · `mono` | `lapis` |
+| `--theme` | `lapis` · `zellige` · `ink` · `desert` · `emerald` · `neon` · `terra` · `mono` · `chinguetti` | `lapis` |
 | `--style` | `solid` · `tile` · `dot` · `outline` | `solid` |
 | `--depth` | `1`–`5` (recursion levels) | `3` |
 | `--kashida` | minimum band width in cells, or `auto` | `auto` |

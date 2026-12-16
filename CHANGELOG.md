@@ -4,6 +4,8 @@
 
 ### Added
 - Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
+- Chinguetti theme, after the manuscript libraries of Chinguetti, Mauritania: dark ink and red ochre on aged paper.
+- Exported SVGs carry `role="img"` and a `<title>` with the word, for screen readers.
 
 ## [1.0.0] - 2026-12-15
 

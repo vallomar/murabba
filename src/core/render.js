@@ -9,6 +9,8 @@ export const THEMES = {
   neon:    { name: 'Neon', bg: '#07060f', palette: ['#ff3cac', '#9d6bff', '#2bb3ff', '#00f5d4', '#ffe66d'], frame: '#9d6bff', glow: true },
   terra:   { name: 'Terracotta', bg: '#e8d5b7', palette: ['#8a3b12', '#b5541c'], frame: '#5c2a0e' },
   mono:    { name: 'Mono', bg: '#ffffff', palette: ['#000000'], frame: '#000000' },
+  // the old manuscript libraries of Chinguetti, Mauritania: iron-gall ink and red ochre on aged paper
+  chinguetti: { name: 'Chinguetti', bg: '#ead9b5', palette: ['#3b2412', '#9c3d1f', '#3b2412', '#9c3d1f', '#6b4a1f'], frame: '#3b2412' },
 };
 
 export const STYLES = ['solid', 'tile', 'dot', 'outline'];
