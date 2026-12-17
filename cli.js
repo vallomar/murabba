@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 // murabba CLI — render square Kufic SVGs from the terminal.
 //   node cli.js "عمر" --layout square --theme lapis --style solid --depth 3 > omar.svg
+import { writeFileSync } from 'node:fs';
 import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
 
 const args = process.argv.slice(2);
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
-const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px'];
+const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 
 if (!text || args.includes('--help')) {
   console.error(`usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
-                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024]`);
+                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]`);
   process.exit(text ? 0 : 1);
 }
 const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
@@ -35,7 +36,14 @@ const comp = compose(text, {
   kashida: opt('kashida', 'auto'), frame: !args.includes('--no-frame'),
 });
 if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringify(text)); process.exit(1); }
-process.stdout.write(renderSVG(comp, {
+const svg = renderSVG(comp, {
   theme, style, animate: args.includes('--animate'), px,
   background: !args.includes('--transparent'),
-}) + '\n');
+}) + '\n';
+const out = opt('out');
+if (!args.includes('--out')) process.stdout.write(svg);
+else {
+  if (!out || out.startsWith('--')) fail('--out needs a file name');
+  try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${e.code || e.message}`); }
+  console.error(`murabba: wrote ${out}`);
+}

@@ -88,6 +88,7 @@ node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
 | `--no-frame` | remove the outer frame | frame on |
 | `--transparent` | no background, for overlaying on your own colours | background on |
 | `--px` | output width in pixels | `1024` |
+| `--out` | write to this file instead of stdout | stdout |
 
 ## Use it as a library
 

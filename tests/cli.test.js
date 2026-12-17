@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const cli = fileURLToPath(new URL('../cli.js', import.meta.url));
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
@@ -55,4 +58,20 @@ test('cli --transparent leaves out the background', () => {
   assert.match(solid.stdout, /fill="#f3ead7"/);
   assert.ok(!clear.stdout.includes('fill="#f3ead7"'), 'background rect still there');
   assert.match(clear.stdout, /fill="#1c1917"/, 'letters still drawn');
+});
+
+test('cli --out writes the SVG to a file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'murabba-'));
+  try {
+    const file = join(dir, 'omar.svg');
+    const r = run('عمر', '--out', file);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stdout, '');
+    assert.match(r.stderr, /wrote/);
+    assert.match(readFileSync(file, 'utf8'), /^<svg[\s\S]*<\/svg>\n$/);
+    assert.equal(run('عمر', '--out').status, 1);
+    assert.equal(run('عمر', '--out', join(dir, 'missing', 'x.svg')).status, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

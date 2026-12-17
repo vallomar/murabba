@@ -6,6 +6,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- `--out FILE` CLI option: write the SVG to a file instead of stdout.
 - `--transparent` CLI switch: export without the theme background, to place the logo on your own colours.
 - Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
 - Chinguetti theme, after the manuscript libraries of Chinguetti, Mauritania: dark ink and red ochre on aged paper.
