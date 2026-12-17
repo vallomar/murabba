@@ -39,3 +39,11 @@ test('cli fails cleanly without supported letters or a word', () => {
   assert.equal(run('☃').status, 1);
   assert.equal(run().status, 1);
 });
+
+test('cli finds the word before or after switches', () => {
+  for (const args of [['--animate', 'عمر'], ['--no-frame', 'KUFI', '--theme', 'ink'], ['--theme', 'ink', '--animate', 'KUFI']]) {
+    const r = run(...args);
+    assert.equal(r.status, 0, `${args.join(' ')}: ${r.stderr}`);
+    assert.ok(r.stdout.startsWith('<svg'), args.join(' '));
+  }
+});

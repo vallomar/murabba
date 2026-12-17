@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Fixed
+- The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
+
 ### Added
 - Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
 - Chinguetti theme, after the manuscript libraries of Chinguetti, Mauritania: dark ink and red ochre on aged paper.
