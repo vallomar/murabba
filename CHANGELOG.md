@@ -6,6 +6,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- `--transparent` CLI switch: export without the theme background, to place the logo on your own colours.
 - Persian and Urdu letters: پ چ ژ ی ٹ ڈ ڑ ں ہ ۀ ے (گ was already there).
 - Chinguetti theme, after the manuscript libraries of Chinguetti, Mauritania: dark ink and red ochre on aged paper.
 - The CLI now stops with a clear message on an unknown `--theme`, `--style` or `--layout`, or an out-of-range `--depth` or `--px`, instead of silently falling back.

@@ -13,7 +13,7 @@ const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((ar
 
 if (!text || args.includes('--help')) {
   console.error(`usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
-                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--animate] [--px 1024]`);
+                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024]`);
   process.exit(text ? 0 : 1);
 }
 const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
@@ -37,4 +37,5 @@ const comp = compose(text, {
 if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringify(text)); process.exit(1); }
 process.stdout.write(renderSVG(comp, {
   theme, style, animate: args.includes('--animate'), px,
+  background: !args.includes('--transparent'),
 }) + '\n');

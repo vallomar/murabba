@@ -47,3 +47,12 @@ test('cli finds the word before or after switches', () => {
     assert.ok(r.stdout.startsWith('<svg'), args.join(' '));
   }
 });
+
+test('cli --transparent leaves out the background', () => {
+  const solid = run('KUFI', '--theme', 'ink');
+  const clear = run('KUFI', '--theme', 'ink', '--transparent');
+  assert.equal(clear.status, 0, clear.stderr);
+  assert.match(solid.stdout, /fill="#f3ead7"/);
+  assert.ok(!clear.stdout.includes('fill="#f3ead7"'), 'background rect still there');
+  assert.match(clear.stdout, /fill="#1c1917"/, 'letters still drawn');
+});

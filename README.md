@@ -86,6 +86,7 @@ node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
 | `--kashida` | minimum band width in cells, or `auto` | `auto` |
 | `--animate` | animated SVG | off |
 | `--no-frame` | remove the outer frame | frame on |
+| `--transparent` | no background, for overlaying on your own colours | background on |
 | `--px` | output width in pixels | `1024` |
 
 ## Use it as a library
