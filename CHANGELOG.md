@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- A word too short for the square pinwheel (one letter, or لا) was drawn against the left edge of an over-wide canvas; the canvas now fits it.
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added

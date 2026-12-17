@@ -107,3 +107,31 @@ test('every theme has a name and valid hex colours', () => {
   }
   assert.ok('chinguetti' in THEMES);
 });
+
+test('a word too short for a pinwheel is not pushed off-centre', () => {
+  for (const word of ['A', 'ب', 'لا']) {
+    const c = compose(word, { frame: false });
+    const right = Math.max(...c.cells.map((k) => k.x + k.s));
+    const bottom = Math.max(...c.cells.map((k) => k.y + k.s));
+    // the band is padded by one empty cell on every side
+    assert.equal(c.size[0], right + 1, `${word}: canvas wider than the band`);
+    assert.equal(c.size[1], bottom + 1, `${word}: canvas taller than the band`);
+  }
+});
+
+test('layout sizes follow the band, and the frame adds a ring of 2 cells each side', () => {
+  const b = compose('سلام', { layout: 'band', frame: false });
+  const m = compose('سلام', { layout: 'mirror', frame: false });
+  assert.equal(m.size[0], b.size[0]);
+  assert.equal(m.size[1], b.size[1] * 2, 'mirror stacks the band twice');
+  const t = compose('سلام', { layout: 'tile' });
+  const s = compose('سلام', { layout: 'square', frame: false });
+  assert.deepEqual(t.size, [s.size[0] * 3, s.size[1] * 3], 'tile is a 3×3 repeat without a frame');
+  assert.equal(t.cells.length, s.cells.length * 9);
+  for (const layout of ['square', 'band', 'mirror']) {
+    const bare = compose('سلام', { layout, frame: false });
+    const framed = compose('سلام', { layout });
+    assert.deepEqual(framed.size, [bare.size[0] + 4, bare.size[1] + 4], layout);
+    assert.deepEqual(framed.origin, [-2, -2], layout);
+  }
+});

@@ -115,5 +115,6 @@ function build(text, opts) {
     return finish(cells, side * n, side * n, false);
   }
   cells.push(...sq);
-  return finish(cells, side, b.w <= b.h ? b.h : side, withFrame);
+  if (b.w <= b.h) return finish(cells, b.w, b.h, withFrame); // short band: canvas hugs it
+  return finish(cells, side, side, withFrame);
 }
