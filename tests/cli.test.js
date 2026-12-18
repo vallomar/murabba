@@ -96,6 +96,22 @@ test('cli rejects a misspelt or unknown switch', () => {
   }
 });
 
+test('cli says which option is missing its value', () => {
+  for (const args of [
+    ['عمر', '--theme'],
+    ['عمر', '--depth', '--animate'],
+    ['--layout', '--no-frame', 'عمر'],
+    ['عمر', '--out'],
+  ]) {
+    const r = run(...args);
+    const name = args.find((a) => ['--theme', '--depth', '--layout', '--out'].includes(a));
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stderr, new RegExp(`${name} needs a value`));
+    assert.doesNotMatch(r.stderr, /undefined/);
+    assert.equal(r.stdout, '');
+  }
+});
+
 test('cli checks --kashida', () => {
   for (const bad of ['wide', '-3', '2.5', '5000']) {
     const r = run('KUFI', '--layout', 'band', '--kashida', bad);

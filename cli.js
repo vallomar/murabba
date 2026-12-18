@@ -31,6 +31,14 @@ for (const a of args) {
   const name = a.slice(2);
   if (!VALUE_OPTS.includes(name) && !SWITCHES.includes(name)) fail(`unknown option ${a} (see murabba --help)`);
 }
+// A value option at the end, or followed by another option, has no value:
+// say so instead of reporting "undefined" or "--animate" as a bad value.
+args.forEach((a, i) => {
+  const next = args[i + 1];
+  if (a.startsWith('--') && VALUE_OPTS.includes(a.slice(2)) && (next === undefined || next.startsWith('--'))) {
+    fail(`${a} needs a value (see murabba --help)`);
+  }
+});
 const oneOf = (name, value, allowed) => {
   if (!allowed.includes(value)) fail(`unknown --${name} "${value}" (choose ${allowed.join(', ')})`);
   return value;
@@ -57,7 +65,6 @@ const svg = renderSVG(comp, {
 const out = opt('out');
 if (!args.includes('--out')) process.stdout.write(svg);
 else {
-  if (!out || out.startsWith('--')) fail('--out needs a file name');
   try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${e.code || e.message}`); }
   console.error(`murabba: wrote ${out}`);
 }

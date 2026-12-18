@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- An option given without its value (`murabba عمر --theme`, or `--depth --animate`) now says `--theme needs a value`, instead of complaining about an "undefined" theme or a depth of "--animate".
 - `--kashida` is now checked: a value that is not `auto` or a whole number from 0 to 200 stops the CLI with a message, instead of being treated as 0 (or building a huge file).
 - The CLI now stops on a misspelt or unknown option such as `--animte`, which it used to ignore silently.
 - `murabba --help` now prints the usage to stdout and exits 0; before, it exited with an error unless a word was also given.
