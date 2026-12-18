@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `--kashida` is now checked: a value that is not `auto` or a whole number from 0 to 200 stops the CLI with a message, instead of being treated as 0 (or building a huge file).
 - The CLI now stops on a misspelt or unknown option such as `--animte`, which it used to ignore silently.
 - `murabba --help` now prints the usage to stdout and exits 0; before, it exited with an error unless a word was also given.
 - A word too short for the square pinwheel (one letter, or لا) was drawn against the left edge of an over-wide canvas; the canvas now fits it.

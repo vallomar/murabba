@@ -95,3 +95,16 @@ test('cli rejects a misspelt or unknown switch', () => {
     assert.equal(r.stdout, '');
   }
 });
+
+test('cli checks --kashida', () => {
+  for (const bad of ['wide', '-3', '2.5', '5000']) {
+    const r = run('KUFI', '--layout', 'band', '--kashida', bad);
+    assert.equal(r.status, 1, bad);
+    assert.match(r.stderr, /--kashida must be/);
+  }
+  const plain = run('عمر', '--layout', 'band', '--no-frame');
+  const long = run('عمر', '--layout', 'band', '--no-frame', '--kashida', '40');
+  assert.equal(long.status, 0, long.stderr);
+  const width = (svg) => Number(svg.match(/viewBox="\S+ \S+ (\S+)/)[1]);
+  assert.ok(width(long.stdout) > width(plain.stdout), 'kashida should widen the band');
+});

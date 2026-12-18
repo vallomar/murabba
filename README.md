@@ -83,7 +83,7 @@ node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
 | `--theme` | `lapis` · `zellige` · `ink` · `desert` · `emerald` · `neon` · `terra` · `mono` · `chinguetti` | `lapis` |
 | `--style` | `solid` · `tile` · `dot` · `outline` | `solid` |
 | `--depth` | `1`–`5` (recursion levels) | `3` |
-| `--kashida` | minimum band width in cells, or `auto` | `auto` |
+| `--kashida` | minimum band width in cells (0–200), or `auto` | `auto` |
 | `--animate` | animated SVG | off |
 | `--no-frame` | remove the outer frame | frame on |
 | `--transparent` | no background, for overlaying on your own colours | background on |

@@ -35,12 +35,14 @@ const theme = oneOf('theme', opt('theme', 'lapis'), Object.keys(THEMES));
 const style = oneOf('style', opt('style', 'solid'), STYLES);
 const depth = Number(opt('depth', 3));
 if (!Number.isInteger(depth) || depth < 1 || depth > 5) fail('--depth must be a whole number from 1 to 5');
+const kashida = opt('kashida', 'auto');
+if (kashida !== 'auto' && !(/^\d+$/.test(kashida) && Number(kashida) <= 200)) fail('--kashida must be "auto" or a whole number from 0 to 200');
 const px = Number(opt('px', 1024));
 if (!Number.isFinite(px) || px < 16 || px > 16384) fail('--px must be a number from 16 to 16384');
 
 const comp = compose(text, {
   layout, depth,
-  kashida: opt('kashida', 'auto'), frame: !args.includes('--no-frame'),
+  kashida, frame: !args.includes('--no-frame'),
 });
 if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringify(text)); process.exit(1); }
 const svg = renderSVG(comp, {
