@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `murabba --help` now prints the usage to stdout and exits 0; before, it exited with an error unless a word was also given.
 - A word too short for the square pinwheel (one letter, or لا) was drawn against the left edge of an over-wide canvas; the canvas now fits it.
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 

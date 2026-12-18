@@ -75,3 +75,14 @@ test('cli --out writes the SVG to a file', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('cli --help prints usage and succeeds, with or without a word', () => {
+  for (const args of [['--help'], ['-h'], ['عمر', '--help']]) {
+    const r = run(...args);
+    assert.equal(r.status, 0, args.join(' '));
+    assert.match(r.stdout, /^usage: murabba/);
+  }
+  const missing = run('--animate');
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /^usage: murabba/);
+});

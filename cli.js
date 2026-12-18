@@ -12,11 +12,11 @@ const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out']
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 
-if (!text || args.includes('--help')) {
-  console.error(`usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
-                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]`);
-  process.exit(text ? 0 : 1);
-}
+const USAGE = `usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
+                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]`;
+// Asked-for help goes to stdout and succeeds; a missing word is an error.
+if (args.includes('--help') || args.includes('-h')) { console.log(USAGE); process.exit(0); }
+if (!text) { console.error(USAGE); process.exit(1); }
 const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
 const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
 const oneOf = (name, value, allowed) => {
