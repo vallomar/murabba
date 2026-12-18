@@ -108,3 +108,14 @@ test('cli checks --kashida', () => {
   const width = (svg) => Number(svg.match(/viewBox="\S+ \S+ (\S+)/)[1]);
   assert.ok(width(long.stdout) > width(plain.stdout), 'kashida should widen the band');
 });
+
+test('cli --list-themes prints every theme', async () => {
+  const { THEMES } = await import('../src/core/render.js');
+  const r = run('--list-themes');
+  assert.equal(r.status, 0, r.stderr);
+  const lines = r.stdout.trim().split('\n');
+  assert.equal(lines.length, Object.keys(THEMES).length);
+  for (const [key, theme] of Object.entries(THEMES)) {
+    assert.ok(lines.some((l) => l.startsWith(key + ' ') && l.includes(theme.name)), key);
+  }
+});
