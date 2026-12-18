@@ -11,6 +11,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- `murabba --version` (or `-v`): print the installed version, handy when reporting a bug.
 - `murabba --list-themes`: print every theme with its name and colours, to pick one without opening the source.
 - `--out FILE` CLI option: write the SVG to a file instead of stdout.
 - `--transparent` CLI switch: export without the theme background, to place the logo on your own colours.

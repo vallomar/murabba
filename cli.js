@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // murabba CLI — render square Kufic SVGs from the terminal.
 //   node cli.js "عمر" --layout square --theme lapis --style solid --depth 3 > omar.svg
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
 
@@ -10,14 +10,20 @@ const args = process.argv.slice(2);
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
-const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes'];
+const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'version'];
 const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 
 const USAGE = `usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]
-       murabba --list-themes`;
+       murabba --list-themes
+       murabba --version`;
 // Asked-for help goes to stdout and succeeds; a missing word is an error.
 if (args.includes('--help') || args.includes('-h')) { console.log(USAGE); process.exit(0); }
+if (args.includes('--version') || args.includes('-v')) {
+  const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+  console.log(pkg.version);
+  process.exit(0);
+}
 if (args.includes('--list-themes')) {
   for (const [key, t] of Object.entries(THEMES)) console.log(`${key.padEnd(11)} ${t.name.padEnd(13)} ${t.bg} on ${t.palette.filter((c, i, a) => a.indexOf(c) === i).join(' ')}`);
   process.exit(0);

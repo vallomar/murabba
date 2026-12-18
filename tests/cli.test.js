@@ -135,3 +135,12 @@ test('cli --list-themes prints every theme', async () => {
     assert.ok(lines.some((l) => l.startsWith(key + ' ') && l.includes(theme.name)), key);
   }
 });
+
+test('cli --version prints the package version', () => {
+  const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  for (const flag of ['--version', '-v']) {
+    const r = run(flag);
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.stdout.trim(), version);
+  }
+});

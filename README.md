@@ -90,7 +90,7 @@ node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
 | `--px` | output width in pixels | `1024` |
 | `--out` | write to this file instead of stdout | stdout |
 
-Run `node cli.js --list-themes` to see every theme with its colours.
+Run `node cli.js --list-themes` to see every theme with its colours, and `node cli.js --version` to print the installed version.
 
 ## Use it as a library
 
