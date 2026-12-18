@@ -86,3 +86,12 @@ test('cli --help prints usage and succeeds, with or without a word', () => {
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /^usage: murabba/);
 });
+
+test('cli rejects a misspelt or unknown switch', () => {
+  for (const args of [['KUFI', '--animte'], ['--no-fame', 'KUFI'], ['KUFI', '--colour', 'red']]) {
+    const r = run(...args);
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stderr, /unknown option --/);
+    assert.equal(r.stdout, '');
+  }
+});

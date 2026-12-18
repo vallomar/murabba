@@ -10,6 +10,7 @@ const args = process.argv.slice(2);
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
+const SWITCHES = ['no-frame', 'transparent', 'animate', 'help'];
 const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 
 const USAGE = `usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
@@ -19,6 +20,12 @@ if (args.includes('--help') || args.includes('-h')) { console.log(USAGE); proces
 if (!text) { console.error(USAGE); process.exit(1); }
 const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
 const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
+// A misspelt switch such as --animte used to be ignored without a word.
+for (const a of args) {
+  if (!a.startsWith('--')) continue;
+  const name = a.slice(2);
+  if (!VALUE_OPTS.includes(name) && !SWITCHES.includes(name)) fail(`unknown option ${a} (see murabba --help)`);
+}
 const oneOf = (name, value, allowed) => {
   if (!allowed.includes(value)) fail(`unknown --${name} "${value}" (choose ${allowed.join(', ')})`);
   return value;
