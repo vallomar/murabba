@@ -144,3 +144,16 @@ test('cli --version prints the package version', () => {
     assert.equal(r.stdout.trim(), version);
   }
 });
+
+test('cli accepts --name=value as well as --name value', () => {
+  const a = run('عمر', '--theme=neon', '--px=256', '--style=dot');
+  const b = run('عمر', '--theme', 'neon', '--px', '256', '--style', 'dot');
+  assert.equal(a.status, 0, a.stderr);
+  assert.equal(a.stdout, b.stdout);
+  const bad = run('عمر', '--theme=purple');
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /unknown --theme "purple"/);
+  const empty = run('عمر', '--theme=');
+  assert.notEqual(empty.status, 0);
+  assert.match(empty.stderr, /unknown --theme ""/);
+});

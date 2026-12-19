@@ -5,7 +5,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
 
-const args = process.argv.slice(2);
+// `--theme=neon` is the same as `--theme neon`: split it before anything reads the options.
+const args = process.argv.slice(2).flatMap((a) => {
+  const m = /^--([a-z-]+)=(.*)$/s.exec(a);
+  return m ? ['--' + m[1], m[2]] : [a];
+});
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
@@ -15,6 +19,7 @@ const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((ar
 
 const USAGE = `usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]
+                (any value option also works as --name=value, e.g. --theme=neon)
        murabba --list-themes
        murabba --version`;
 // Asked-for help goes to stdout and succeeds; a missing word is an error.
