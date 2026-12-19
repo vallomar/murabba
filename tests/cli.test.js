@@ -157,3 +157,13 @@ test('cli accepts --name=value as well as --name value', () => {
   assert.notEqual(empty.status, 0);
   assert.match(empty.stderr, /unknown --theme ""/);
 });
+
+test('cli reads the word from stdin when given -', () => {
+  const piped = spawnSync(process.execPath, [cli, '-', '--theme', 'ink'], { input: 'عمر\n', encoding: 'utf8' });
+  const direct = run('عمر', '--theme', 'ink');
+  assert.equal(piped.status, 0, piped.stderr);
+  assert.equal(piped.stdout, direct.stdout);
+  const nothing = spawnSync(process.execPath, [cli, '-'], { input: '', encoding: 'utf8' });
+  assert.equal(nothing.status, 1);
+  assert.match(nothing.stderr, /usage/);
+});

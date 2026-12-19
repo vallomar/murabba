@@ -75,6 +75,7 @@ node cli.js "عمر" > omar.svg
 node cli.js "سلام" --theme zellige --style tile --depth 4 > salam.svg
 node cli.js "KUFI" --theme neon --style dot --animate > kufi-animated.svg
 node cli.js "نواكشوط" --layout band --no-frame --px 2048 > nouakchott.svg
+echo "شنقيط" | node cli.js - --theme=chinguetti > chinguetti.svg   # word from stdin, --name=value form
 ```
 
 | Option | Values | Default |

@@ -15,11 +15,15 @@ const args = process.argv.slice(2).flatMap((a) => {
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'version'];
-const text = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
+const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
+// A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
+const readStdin = () => { try { return readFileSync(0, 'utf8').trim(); } catch { return ''; } };
+const text = word === '-' ? readStdin() : word;
 
-const USAGE = `usage: murabba "<word>" [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
+const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
+       echo "<word>" | murabba - [options]   (read the word from stdin)
        murabba --list-themes
        murabba --version`;
 // Asked-for help goes to stdout and succeeds; a missing word is an error.

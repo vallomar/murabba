@@ -11,6 +11,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- `murabba -` reads the word from stdin, so it fits in a pipeline: `echo عمر | murabba - > omar.svg`.
 - Value options also take the `--name=value` form, e.g. `murabba عمر --theme=neon --px=512`.
 - `murabba --version` (or `-v`): print the installed version, handy when reporting a bug.
 - `murabba --list-themes`: print every theme with its name and colours, to pick one without opening the source.
