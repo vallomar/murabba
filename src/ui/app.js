@@ -1,5 +1,6 @@
 import { compose } from '../core/compose.js';
 import { renderSVG, THEMES } from '../core/render.js';
+import { readState } from './hash.js';
 
 const $ = (id) => document.getElementById(id);
 const EXAMPLES = ['عمر', 'سلام', 'نواكشوط', 'موريتانيا', 'محمد', 'الله', 'حب', 'OMAR', 'KUFI', 'CODE'];
@@ -27,15 +28,7 @@ const state = {
 
 // ---------------------------------------------------------------- URL state
 function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  if (p.has('t')) state.text = p.get('t');
-  if (p.has('l')) state.layout = p.get('l');
-  if (p.has('d')) state.depth = +p.get('d') || 3;
-  if (p.has('k')) state.kashida = +p.get('k');
-  if (p.has('th') && THEMES[p.get('th')]) state.theme = p.get('th');
-  if (p.has('s')) state.style = p.get('s');
-  if (p.has('f')) state.frame = p.get('f') !== '0';
-  if (p.has('lang')) state.lang = p.get('lang');
+  Object.assign(state, readState(location.hash, state));
 }
 function writeHash() {
   const p = new URLSearchParams({ t: state.text, l: state.layout, d: state.depth, k: state.kashida,
