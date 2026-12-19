@@ -167,3 +167,16 @@ test('cli reads the word from stdin when given -', () => {
   assert.equal(nothing.status, 1);
   assert.match(nothing.stderr, /usage/);
 });
+
+test('cli rejects a value on a switch and unknown short options', () => {
+  const r = run('عمر', '--animate=yes');
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /--animate takes no value/);
+  assert.equal(r.stdout, '');
+  for (const opt of ['-t', '-x', '-animate']) {
+    const s = run('عمر', opt);
+    assert.equal(s.status, 1, opt);
+    assert.match(s.stderr, new RegExp(`unknown option ${opt}`));
+  }
+  assert.equal(run('-h').status, 0);
+});

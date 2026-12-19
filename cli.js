@@ -6,15 +6,18 @@ import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
 
 // `--theme=neon` is the same as `--theme neon`: split it before anything reads the options.
+// A switch such as --animate takes no value, so `--animate=yes` is an error.
+const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'version'];
+const switchValue = [];
 const args = process.argv.slice(2).flatMap((a) => {
   const m = /^--([a-z-]+)=(.*)$/s.exec(a);
+  if (m && SWITCHES.includes(m[1])) { switchValue.push(m[1]); return ['--' + m[1]]; }
   return m ? ['--' + m[1], m[2]] : [a];
 });
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
-const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'version'];
 const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 // A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
 const readStdin = () => { try { return readFileSync(0, 'utf8').trim(); } catch { return ''; } };
@@ -40,6 +43,12 @@ if (args.includes('--list-themes')) {
 if (!text) { console.error(USAGE); process.exit(1); }
 const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
 const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
+if (switchValue.length) fail(`--${switchValue[0]} takes no value (see murabba --help)`);
+// A short option other than -h, -v and the stdin "-" used to be taken as the word.
+args.forEach((a, i) => {
+  const isValue = VALUE_OPTS.includes((args[i - 1] || '').slice(2)); // e.g. --kashida -3, checked later
+  if (!isValue && /^-[^-]/.test(a) && !['-h', '-v'].includes(a)) fail(`unknown option ${a} (see murabba --help)`);
+});
 // A misspelt switch such as --animte used to be ignored without a word.
 for (const a of args) {
   if (!a.startsWith('--')) continue;
