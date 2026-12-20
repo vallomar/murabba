@@ -69,7 +69,11 @@ test('cli --out writes the SVG to a file', () => {
     assert.equal(r.stdout, '');
     assert.match(r.stderr, /wrote/);
     assert.match(readFileSync(file, 'utf8'), /^<svg[\s\S]*<\/svg>\n$/);
+    const short = join(dir, 'short.svg');
+    assert.equal(run('عمر', '-o', short).status, 0);
+    assert.equal(readFileSync(short, 'utf8'), readFileSync(file, 'utf8'));
     assert.equal(run('عمر', '--out').status, 1);
+    assert.match(run('عمر', '-o').stderr, /--out needs a value/);
     assert.equal(run('عمر', '--out', join(dir, 'missing', 'x.svg')).status, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });

@@ -10,7 +10,8 @@ import { unsupported } from './src/core/shape.js';
 // A switch such as --animate takes no value, so `--animate=yes` is an error.
 const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'list-styles', 'list-layouts', 'version'];
 const switchValue = [];
-const args = process.argv.slice(2).flatMap((a) => {
+// -o is short for --out (the usual name for an output file).
+const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMap((a) => {
   const m = /^--([a-z-]+)=(.*)$/s.exec(a);
   if (m && SWITCHES.includes(m[1])) { switchValue.push(m[1]); return ['--' + m[1]]; }
   return m ? ['--' + m[1], m[2]] : [a];
@@ -25,7 +26,7 @@ const readStdin = () => { try { return readFileSync(0, 'utf8').trim(); } catch {
 const text = word === '-' ? readStdin() : word;
 
 const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
-                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]
+                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out|-o file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
        echo "<word>" | murabba - [options]   (read the word from stdin)
        murabba --list-themes | --list-styles | --list-layouts
