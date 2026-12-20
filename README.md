@@ -91,7 +91,7 @@ echo "شنقيط" | node cli.js - --theme=chinguetti > chinguetti.svg   # word f
 | `--px` | output width in pixels | `1024` |
 | `--out` | write to this file instead of stdout | stdout |
 
-Run `node cli.js --list-themes` to see every theme with its colours, and `node cli.js --version` to print the installed version.
+Run `node cli.js --list-themes` to see every theme with its colours (`--list-styles` and `--list-layouts` do the same for styles and layouts), and `node cli.js --version` to print the installed version.
 
 ## Use it as a library
 

@@ -188,3 +188,14 @@ test('cli warns about characters it leaves out', () => {
   assert.match(r.stderr, /left out "!"/);
   assert.equal(run('KUFI').stderr, '');
 });
+
+test('cli --list-styles and --list-layouts print every choice', async () => {
+  const { STYLES } = await import('../src/core/render.js');
+  const styles = run('--list-styles');
+  assert.equal(styles.status, 0, styles.stderr);
+  assert.deepEqual(styles.stdout.trim().split('\n').map((l) => l.split(' ')[0]), STYLES);
+  const layouts = run('--list-layouts');
+  assert.equal(layouts.status, 0, layouts.stderr);
+  assert.deepEqual(layouts.stdout.trim().split('\n').map((l) => l.split(' ')[0]), ['square', 'band', 'mirror', 'tile']);
+  for (const layout of ['square', 'band', 'mirror', 'tile']) assert.equal(run('KUFI', '--layout', layout).status, 0, layout);
+});

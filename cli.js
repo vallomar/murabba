@@ -8,7 +8,7 @@ import { unsupported } from './src/core/shape.js';
 
 // `--theme=neon` is the same as `--theme neon`: split it before anything reads the options.
 // A switch such as --animate takes no value, so `--animate=yes` is an error.
-const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'version'];
+const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'list-styles', 'list-layouts', 'version'];
 const switchValue = [];
 const args = process.argv.slice(2).flatMap((a) => {
   const m = /^--([a-z-]+)=(.*)$/s.exec(a);
@@ -28,7 +28,7 @@ const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--t
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--out file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
        echo "<word>" | murabba - [options]   (read the word from stdin)
-       murabba --list-themes
+       murabba --list-themes | --list-styles | --list-layouts
        murabba --version`;
 // Asked-for help goes to stdout and succeeds; a missing word is an error.
 if (args.includes('--help') || args.includes('-h')) { console.log(USAGE); process.exit(0); }
@@ -41,8 +41,22 @@ if (args.includes('--list-themes')) {
   for (const [key, t] of Object.entries(THEMES)) console.log(`${key.padEnd(11)} ${t.name.padEnd(13)} ${t.bg} on ${t.palette.filter((c, i, a) => a.indexOf(c) === i).join(' ')}`);
   process.exit(0);
 }
+const LAYOUTS = {
+  square: 'the word four times around a square, turning 90° each side',
+  band: 'one straight line',
+  mirror: 'the line and its upside-down reflection',
+  tile: 'the square repeated 3×3 as a seamless pattern',
+};
+const STYLE_NOTES = { solid: 'filled squares', tile: 'rounded zellige tiles with small gaps', dot: 'round dots', outline: 'hollow squares' };
+if (args.includes('--list-styles')) {
+  for (const s of STYLES) console.log(`${s.padEnd(8)} ${STYLE_NOTES[s] || ''}`.trimEnd());
+  process.exit(0);
+}
+if (args.includes('--list-layouts')) {
+  for (const [key, note] of Object.entries(LAYOUTS)) console.log(`${key.padEnd(7)} ${note}`);
+  process.exit(0);
+}
 if (!text) { console.error(USAGE); process.exit(1); }
-const LAYOUTS = ['square', 'band', 'mirror', 'tile'];
 const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
 if (switchValue.length) fail(`--${switchValue[0]} takes no value (see murabba --help)`);
 // A short option other than -h, -v and the stdin "-" used to be taken as the word.
@@ -68,7 +82,7 @@ const oneOf = (name, value, allowed) => {
   if (!allowed.includes(value)) fail(`unknown --${name} "${value}" (choose ${allowed.join(', ')})`);
   return value;
 };
-const layout = oneOf('layout', opt('layout', 'square'), LAYOUTS);
+const layout = oneOf('layout', opt('layout', 'square'), Object.keys(LAYOUTS));
 const theme = oneOf('theme', opt('theme', 'lapis'), Object.keys(THEMES));
 const style = oneOf('style', opt('style', 'solid'), STYLES);
 const depth = Number(opt('depth', 3));
