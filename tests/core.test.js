@@ -135,3 +135,13 @@ test('layout sizes follow the band, and the frame adds a ring of 2 cells each si
     assert.deepEqual(framed.origin, [-2, -2], layout);
   }
 });
+
+test('unsupported lists characters that have no glyph, once each', async () => {
+  const { unsupported } = await import('../src/core/index.js');
+  assert.deepEqual(unsupported('عمر'), []);
+  assert.deepEqual(unsupported('Kufi 2026'), []);
+  assert.deepEqual(unsupported('Hi! Hi!'), ['!']);
+  assert.deepEqual(unsupported('سلام ☃?'), ['☃', '?']);
+  assert.deepEqual(unsupported('A-B.'), [], '- and . have glyphs');
+  assert.deepEqual(unsupported('مُحَمَّد'), [], 'harakat are dropped on purpose, not reported');
+});

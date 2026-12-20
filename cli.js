@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
+import { unsupported } from './src/core/shape.js';
 
 // `--theme=neon` is the same as `--theme neon`: split it before anything reads the options.
 // A switch such as --animate takes no value, so `--animate=yes` is an error.
@@ -82,6 +83,9 @@ const comp = compose(text, {
   kashida, frame: !args.includes('--no-frame'),
 });
 if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringify(text)); process.exit(1); }
+// Characters without a glyph (punctuation, emoji...) used to vanish without a word.
+const skipped = unsupported(text);
+if (skipped.length) console.error(`murabba: left out ${skipped.map((c) => JSON.stringify(c)).join(' ')} (no glyph for ${skipped.length > 1 ? 'them' : 'it'})`);
 const svg = renderSVG(comp, {
   theme, style, animate: args.includes('--animate'), px,
   background: !args.includes('--transparent'),

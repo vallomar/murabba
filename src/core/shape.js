@@ -20,6 +20,16 @@ export function tokenize(text) {
 }
 
 const isArabic = (t) => t in ARABIC;
+
+/** Characters of `text` that have no glyph and would be left out (each listed once). */
+export function unsupported(text) {
+  const seen = new Set();
+  for (const t of tokenize(String(text))) {
+    if (/\s/.test(t) || isArabic(t) || LATIN[t.toUpperCase()]) continue;
+    seen.add(t);
+  }
+  return [...seen];
+}
 const joinsNext = (t) => isArabic(t) && !RIGHT_JOINING.has(t) && !NON_JOINING.has(t);
 const joinsPrev = (t) => isArabic(t) && !NON_JOINING.has(t);
 
