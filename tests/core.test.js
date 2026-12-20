@@ -145,3 +145,20 @@ test('unsupported lists characters that have no glyph, once each', async () => {
   assert.deepEqual(unsupported('A-B.'), [], '- and . have glyphs');
   assert.deepEqual(unsupported('مُحَمَّد'), [], 'harakat are dropped on purpose, not reported');
 });
+
+test('rotate turns a matrix clockwise and four turns give it back', async () => {
+  const { rotate } = await import('../src/core/index.js');
+  const m = [[1, 2, 3], [4, 5, 6]]; // 2 rows × 3 columns
+  assert.deepEqual(rotate(m, 1), [[4, 1], [5, 2], [6, 3]]);
+  assert.deepEqual(rotate(m, 2), [[6, 5, 4], [3, 2, 1]]);
+  assert.deepEqual(rotate(m, 4), m);
+  assert.deepEqual(rotate(m, -1), rotate(m, 3), 'negative turns go anticlockwise');
+  assert.deepEqual(rotate(m, 0), m);
+});
+
+test('a Latin run inside Arabic keeps its own left-to-right order', async () => {
+  const { layoutItems } = await import('../src/core/index.js');
+  const tokens = layoutItems('AB سلام').filter((it) => it.kind === 'glyph').map((it) => it.token);
+  // visual order, left to right: the Arabic word (reversed) comes first, then "AB" unreversed
+  assert.deepEqual(tokens, ['م', 'لا', 'س', 'A', 'B']);
+});
