@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compose, renderSVG, THEMES, band, tokenize, arabicForms, ARABIC, LATIN, HEIGHT } from '../src/core/index.js';
+import { compose, renderSVG, THEMES, band, tokenize, arabicForms, ARABIC, LATIN, HEIGHT, unsupported } from '../src/core/index.js';
 import { toMatrix } from '../src/core/glyphs.js';
 
 const show = (b) => b.cells.map((r) => r.map((c) => (c ? '#' : '.')).join(''));
@@ -88,6 +88,15 @@ test('Persian and Urdu letters are supported', () => {
   // ژ and ے never join forwards, like ز and ى in final position
   assert.deepEqual(arabicForms([...'ژاله']), ['iso', 'iso', 'ini', 'fin']);
   assert.deepEqual(arabicForms([...'بے']), ['ini', 'fin']);
+});
+
+test('Arabic and Persian digits draw like Latin digits, left to right', () => {
+  const latin = band('2026');
+  assert.deepEqual(band('٢٠٢٦'), latin);
+  assert.deepEqual(band('۲۰۲۶'), latin);
+  assert.deepEqual(unsupported('۱۴۰۵ ١٤٤٨'), []);
+  // inside Arabic text the year still reads left to right
+  assert.deepEqual(band('سنة ۲۰۲۶').cells.map((r) => r.slice(0, latin.w)), latin.cells);
 });
 
 test('SVG carries an accessible title for screen readers', () => {

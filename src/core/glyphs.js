@@ -134,8 +134,9 @@ export const LATIN = {
   '.': T('#'),
 };
 
-// Eastern Arabic digits reuse the Latin digit shapes.
-'٠١٢٣٤٥٦٧٨٩'.split('').forEach((d, i) => { LATIN[d] = LATIN[i]; });
+// Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
+// Latin digit shapes, so a year written either way comes out the same.
+for (const set of ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹']) [...set].forEach((d, i) => { LATIN[d] = LATIN[i]; });
 
 /** Convert a glyph (array of row strings) into a full-height boolean matrix [row][col]. */
 export function toMatrix(rows) {

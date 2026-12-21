@@ -14,6 +14,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- Persian and Urdu digits (۰–۹) are drawn like the Arabic (٠–٩) and Latin ones, so `۲۰۲۶` no longer comes out empty.
 - `-o` is accepted as a short form of `--out`: `murabba عمر -o omar.svg`.
 - `murabba --list-styles` and `murabba --list-layouts`: print each choice with a one-line description, like `--list-themes` does for themes.
 - `murabba -` reads the word from stdin, so it fits in a pipeline: `echo عمر | murabba - > omar.svg`.
