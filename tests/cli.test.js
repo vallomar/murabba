@@ -203,3 +203,19 @@ test('cli --list-styles and --list-layouts print every choice', async () => {
   assert.deepEqual(layouts.stdout.trim().split('\n').map((l) => l.split(' ')[0]), ['square', 'band', 'mirror', 'tile']);
   for (const layout of ['square', 'band', 'mirror', 'tile']) assert.equal(run('KUFI', '--layout', layout).status, 0, layout);
 });
+
+test('cli --margin sets the empty space around the design', () => {
+  const vb = (r) => r.stdout.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number);
+  const tight = run('KUFI', '--layout', 'band', '--no-frame', '--margin', '0');
+  const roomy = run('KUFI', '--layout', 'band', '--no-frame', '--margin=4');
+  assert.equal(tight.status, 0, tight.stderr);
+  assert.equal(roomy.status, 0, roomy.stderr);
+  assert.deepEqual(vb(tight).slice(0, 2), [0, 0]);
+  assert.deepEqual(vb(roomy).slice(0, 2), [-4, -4]);
+  assert.equal(vb(roomy)[2], vb(tight)[2] + 8);
+  for (const bad of ['-1', '1.5', 'wide', '101']) {
+    const r = run('KUFI', '--margin', bad);
+    assert.equal(r.status, 1, bad);
+    assert.match(r.stderr, /--margin must be/);
+  }
+});

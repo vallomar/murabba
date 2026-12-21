@@ -89,6 +89,7 @@ echo "شنقيط" | node cli.js - --theme=chinguetti > chinguetti.svg   # word f
 | `--no-frame` | remove the outer frame | frame on |
 | `--transparent` | no background, for overlaying on your own colours | background on |
 | `--px` | output width in pixels | `1024` |
+| `--margin` | empty space around the design, in cells (0–100) | about 6% of the design |
 | `--out`, `-o` | write to this file instead of stdout | stdout |
 
 Run `node cli.js --list-themes` to see every theme with its colours (`--list-styles` and `--list-layouts` do the same for styles and layouts), and `node cli.js --version` to print the installed version.
