@@ -180,3 +180,13 @@ test('renderSVG falls back to 1024 px for a width it cannot use', () => {
   for (const bad of [-5, 0, 'abc', NaN, Infinity]) assert.deepEqual(size(bad), def, String(bad));
   assert.equal(size('512')[0], '512');
 });
+
+test('Arabic presentation forms (text copied from a PDF) are drawn like ordinary letters', () => {
+  // ﻻ is U+FEFB, ﷲ is U+FDF2, ﺑﺴﻢ uses initial/medial/final presentation forms.
+  assert.deepEqual(tokenize('ﻻ'), ['لا']);
+  assert.deepEqual(unsupported('ﻻ ﷲ ﺑﺴﻢ'), []);
+  const copied = compose('ﺑﺴﻢ', { layout: 'band' });
+  const typed = compose('بسم', { layout: 'band' });
+  assert.deepEqual(copied.size, typed.size);
+  assert.equal(copied.cells.length, typed.cells.length);
+});

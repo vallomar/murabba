@@ -9,8 +9,12 @@ const ALEFS = new Set(['ا', 'أ', 'إ', 'آ', 'ٱ']);
 const WORD_GAP = 3;
 
 /** Split into tokens: lam+alef becomes one token, diacritics removed. */
+// Arabic presentation forms (ﻻ, ﷲ, ﺐ...), as text copied out of a PDF often is,
+// decompose under NFKC into ordinary letters, which have glyphs.
+const PRESENTATION = /[\uFB50-\uFDFF\uFE70-\uFEFF]/g;
 export function tokenize(text) {
-  const chars = [...text.normalize('NFC').replace(DIACRITICS, '')];
+  const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'));
+  const chars = [...plain.normalize('NFC').replace(DIACRITICS, '')];
   const out = [];
   for (let i = 0; i < chars.length; i++) {
     if (chars[i] === 'ل' && ALEFS.has(chars[i + 1])) { out.push('لا'); i++; continue; }
