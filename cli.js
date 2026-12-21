@@ -141,6 +141,12 @@ const svg = renderSVG(comp, {
   background: !args.includes('--transparent'),
 }) + '\n';
 const out = opt('out');
+// The output is always SVG; a file named logo.png would hold SVG text that image
+// viewers refuse to open, so stop before writing it.
+const ext = (/\.([a-z0-9]+)$/i.exec(out || '') || [])[1];
+if (ext && ext.toLowerCase() !== 'svg') {
+  fail(`--out ${out}: murabba writes SVG only, so use a .svg name (open the SVG in a browser to save a ${ext.toUpperCase()})`);
+}
 if (!args.includes('--out')) process.stdout.write(svg);
 else {
   try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${e.code || e.message}`); }

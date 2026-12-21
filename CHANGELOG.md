@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `--out logo.png` (or any name that is not `.svg`) now stops with a message; it used to write SVG text into a file that image viewers could not open.
 - Invisible marks in pasted text (right-to-left and left-to-right marks, the zero-width joiner, a byte-order mark) are no longer reported as "left out"; they are simply ignored. The Persian zero-width non-joiner now stops the join as it should (می‌خواهم).
 - Text copied out of a PDF often uses Arabic presentation forms (ﻻ, ﷲ, ﺑﺴﻢ); these are now turned back into ordinary letters and drawn, instead of being left out.
 - `renderSVG` no longer writes a broken size such as `width="-5"` or `height="NaN"` when given a bad `px`; it falls back to 1024.

@@ -252,3 +252,15 @@ test('cli suggests the closest choice for a typo', () => {
   const r = run('عمر', '--layout', 'circle');
   assert.doesNotMatch(r.stderr, /did you mean/);
 });
+
+test('cli refuses an --out name that is not .svg instead of writing SVG into it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'murabba-'));
+  try {
+    const r = run('عمر', '-o', join(dir, 'logo.png'));
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /writes SVG only.*\.svg/);
+    const ok = run('عمر', '-o', join(dir, 'logo.SVG'));
+    assert.equal(ok.status, 0, ok.stderr);
+    assert.ok(readFileSync(join(dir, 'logo.SVG'), 'utf8').startsWith('<svg'));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
