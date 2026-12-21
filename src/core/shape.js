@@ -12,9 +12,15 @@ const WORD_GAP = 3;
 // Arabic presentation forms (ﻻ, ﷲ, ﺐ...), as text copied out of a PDF often is,
 // decompose under NFKC into ordinary letters, which have glyphs.
 const PRESENTATION = /[\uFB50-\uFDFF\uFE70-\uFEFF]/g;
+// Invisible marks: direction marks (LRM, RLM, embeddings, isolates), the zero-width
+// joiner and the byte-order mark. They draw nothing, so they are dropped. The
+// zero-width non-joiner (ZWNJ, U+200C) stays: Persian uses it to stop a join
+// inside a word (می‌خواهم), and as a non-letter it breaks the join by itself.
+const INVISIBLE = /[\u200B\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
+export const ZWNJ = '\u200C';
 export function tokenize(text) {
   const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'));
-  const chars = [...plain.normalize('NFC').replace(DIACRITICS, '')];
+  const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
   for (let i = 0; i < chars.length; i++) {
     if (chars[i] === 'ل' && ALEFS.has(chars[i + 1])) { out.push('لا'); i++; continue; }
@@ -29,7 +35,7 @@ const isArabic = (t) => t in ARABIC;
 export function unsupported(text) {
   const seen = new Set();
   for (const t of tokenize(String(text))) {
-    if (/\s/.test(t) || isArabic(t) || LATIN[t.toUpperCase()]) continue;
+    if (/\s/.test(t) || t === ZWNJ || isArabic(t) || LATIN[t.toUpperCase()]) continue;
     seen.add(t);
   }
   return [...seen];

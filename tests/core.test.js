@@ -190,3 +190,13 @@ test('Arabic presentation forms (text copied from a PDF) are drawn like ordinary
   assert.deepEqual(copied.size, typed.size);
   assert.equal(copied.cells.length, typed.cells.length);
 });
+
+test('invisible marks are dropped and the Persian ZWNJ stops a join', () => {
+  // RLM/LRM around a word (common in pasted text) are not reported or drawn.
+  assert.deepEqual(unsupported('\u200fعمر\u200e\ufeff'), []);
+  assert.deepEqual(compose('\u200fعمر\u200e', { layout: 'band' }).cells, compose('عمر', { layout: 'band' }).cells);
+  // می‌خواهم: the ZWNJ after ی ends the first part, so ی is final, not medial.
+  assert.deepEqual(unsupported('می\u200cخواهم'), []);
+  assert.deepEqual(arabicForms(tokenize('می\u200cخواهم')).slice(0, 3), ['ini', 'fin', null]);
+  assert.deepEqual(arabicForms(tokenize('میخواهم')).slice(0, 2), ['ini', 'med']);
+});
