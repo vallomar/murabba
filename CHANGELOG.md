@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `renderSVG` no longer writes a broken size such as `width="-5"` or `height="NaN"` when given a bad `px`; it falls back to 1024.
 - The CLI now says which characters it left out (punctuation, emoji, anything without a glyph), e.g. `murabba: left out "&"`, instead of dropping them silently. The core also exports `unsupported(text)` for the same check.
 - A switch given a value (`--animate=yes`) or an unknown short option (`-t`) now stops the CLI with a message; `-t` used to be drawn as if it were the word.
 - Shared links are now checked before they are applied: a hand-edited link such as `k=100000` could freeze the page with a huge band, and `th=toString` broke the colours. Bad values now keep the current setting.

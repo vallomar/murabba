@@ -53,7 +53,8 @@ export function renderSVG(comp, opts = {}) {
   const [ox, oy] = comp.origin || [0, 0];
   const m = opts.margin ?? Math.max(2, Math.round(Math.max(W, H) * 0.06));
   const vb = [ox - m, oy - m, W + 2 * m, H + 2 * m];
-  const px = opts.px || 1024;
+  // A bad width (negative, text, Infinity) used to land in the SVG as width="-5" or "NaN".
+  const px = Number.isFinite(Number(opts.px)) && Number(opts.px) > 0 ? Number(opts.px) : 1024;
   const width = px, height = Math.round(px * vb[3] / vb[2]);
 
   // group by colour

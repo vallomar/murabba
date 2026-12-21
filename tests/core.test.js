@@ -171,3 +171,12 @@ test('a Latin run inside Arabic keeps its own left-to-right order', async () => 
   // visual order, left to right: the Arabic word (reversed) comes first, then "AB" unreversed
   assert.deepEqual(tokens, ['م', 'لا', 'س', 'A', 'B']);
 });
+
+test('renderSVG falls back to 1024 px for a width it cannot use', () => {
+  const comp = compose('A');
+  const size = (px) => renderSVG(comp, { px }).match(/ width="([^"]+)" height="([^"]+)"/).slice(1);
+  const def = size(undefined);
+  assert.equal(def[0], '1024');
+  for (const bad of [-5, 0, 'abc', NaN, Infinity]) assert.deepEqual(size(bad), def, String(bad));
+  assert.equal(size('512')[0], '512');
+});
