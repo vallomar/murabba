@@ -89,6 +89,7 @@ echo "شنقيط" | node cli.js - --theme=chinguetti > chinguetti.svg   # word f
 | `--no-frame` | remove the outer frame | frame on |
 | `--transparent` | no background, for overlaying on your own colours | background on |
 | `--px` | output width in pixels | `1024` |
+| `--bg`, `--color` | your own background and ink colours, as hex (`#0d2252`, `#fff`) | the theme's |
 | `--margin` | empty space around the design, in cells (0–100) | about 6% of the design |
 | `--out`, `-o` | write to this file instead of stdout | stdout |
 

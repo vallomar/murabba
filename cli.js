@@ -18,7 +18,7 @@ const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMa
 });
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
-const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'out'];
+const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'bg', 'color', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 // A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
@@ -26,7 +26,8 @@ const readStdin = () => { try { return readFileSync(0, 'utf8').trim(); } catch {
 const text = word === '-' ? readStdin() : word;
 
 const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
-                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--margin N] [--out|-o file.svg]
+                [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--margin N]
+                [--bg #hex] [--color #hex] [--out|-o file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
        echo "<word>" | murabba - [options]   (read the word from stdin)
        murabba --list-themes | --list-styles | --list-layouts
@@ -96,6 +97,15 @@ if (!Number.isFinite(px) || px < 16 || px > 16384) fail('--px must be a number f
 const marginOpt = opt('margin');
 if (marginOpt !== undefined && !(/^\d+$/.test(marginOpt) && Number(marginOpt) <= 100)) fail('--margin must be a whole number of cells from 0 to 100');
 const margin = marginOpt === undefined ? undefined : Number(marginOpt);
+// --bg and --color replace the theme's background and ink with your own colours.
+const hex = (name) => {
+  const v = opt(name);
+  if (v !== undefined && !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) fail(`--${name} must be a hex colour such as #0d2252 or #fff`);
+  return v;
+};
+const bg = hex('bg'), color = hex('color');
+const base = THEMES[theme];
+const palette = { ...base, bg: bg || base.bg, ...(color ? { palette: [color], frame: color } : {}) };
 
 const comp = compose(text, {
   layout, depth,
@@ -106,7 +116,7 @@ if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringi
 const skipped = unsupported(text);
 if (skipped.length) console.error(`murabba: left out ${skipped.map((c) => JSON.stringify(c)).join(' ')} (no glyph for ${skipped.length > 1 ? 'them' : 'it'})`);
 const svg = renderSVG(comp, {
-  theme, style, animate: args.includes('--animate'), px, margin,
+  theme: palette, style, animate: args.includes('--animate'), px, margin,
   background: !args.includes('--transparent'),
 }) + '\n';
 const out = opt('out');

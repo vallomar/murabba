@@ -14,6 +14,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- `--bg` and `--color` CLI options: use your own background and ink colours (hex) instead of the theme's, e.g. for brand colours.
 - `--margin N` CLI option: the empty space around the design, in cells (`--margin 0` for a tight crop).
 - Persian and Urdu digits (۰–۹) are drawn like the Arabic (٠–٩) and Latin ones, so `۲۰۲۶` no longer comes out empty.
 - `-o` is accepted as a short form of `--out`: `murabba عمر -o omar.svg`.

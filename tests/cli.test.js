@@ -219,3 +219,20 @@ test('cli --margin sets the empty space around the design', () => {
     assert.match(r.stderr, /--margin must be/);
   }
 });
+
+test('cli --bg and --color replace the theme colours', () => {
+  const r = run('KUFI', '--theme', 'ink', '--bg', '#102030', '--color=#FC0');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /fill="#102030"/);
+  assert.match(r.stdout, /fill="#FC0"/);
+  assert.ok(!r.stdout.includes('#1c1917'), 'theme ink still used');
+  // --bg alone keeps the theme's ink
+  const only = run('KUFI', '--theme', 'ink', '--bg', '#fff');
+  assert.match(only.stdout, /fill="#fff"/);
+  assert.match(only.stdout, /fill="#1c1917"/);
+  for (const bad of ['red', '#12345', 'url(x)', '#ggg']) {
+    const e = run('KUFI', '--color', bad);
+    assert.equal(e.status, 1, bad);
+    assert.match(e.stderr, /--color must be a hex colour/);
+  }
+});
