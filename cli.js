@@ -60,6 +60,21 @@ if (args.includes('--list-layouts')) {
 }
 if (!text) { console.error(USAGE); process.exit(1); }
 const fail = (msg) => { console.error('murabba: ' + msg); process.exit(1); };
+// Edit distance, to suggest the choice a typo was meant to be (--theme lapiz -> lapis).
+const distance = (a, b) => {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row.push(Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)));
+    prev = row;
+  }
+  return prev[b.length];
+};
+const closest = (value, allowed) => {
+  const v = String(value).toLowerCase();
+  const [best] = allowed.map((a) => [a, distance(v, a)]).sort((x, y) => x[1] - y[1]);
+  return best && best[1] <= Math.max(1, Math.floor(best[0].length / 3)) ? best[0] : null;
+};
 if (switchValue.length) fail(`--${switchValue[0]} takes no value (see murabba --help)`);
 // A short option other than -h, -v and the stdin "-" used to be taken as the word.
 args.forEach((a, i) => {
@@ -70,7 +85,10 @@ args.forEach((a, i) => {
 for (const a of args) {
   if (!a.startsWith('--')) continue;
   const name = a.slice(2);
-  if (!VALUE_OPTS.includes(name) && !SWITCHES.includes(name)) fail(`unknown option ${a} (see murabba --help)`);
+  if (!VALUE_OPTS.includes(name) && !SWITCHES.includes(name)) {
+    const guess = closest(name, [...VALUE_OPTS, ...SWITCHES]);
+    fail(`unknown option ${a}${guess ? ` (did you mean --${guess}?)` : ''} (see murabba --help)`);
+  }
 }
 // A value option at the end, or followed by another option, has no value:
 // say so instead of reporting "undefined" or "--animate" as a bad value.
@@ -81,7 +99,10 @@ args.forEach((a, i) => {
   }
 });
 const oneOf = (name, value, allowed) => {
-  if (!allowed.includes(value)) fail(`unknown --${name} "${value}" (choose ${allowed.join(', ')})`);
+  if (!allowed.includes(value)) {
+    const guess = closest(value, allowed);
+    fail(`unknown --${name} "${value}"${guess ? ` (did you mean ${guess}?)` : ''} (choose ${allowed.join(', ')})`);
+  }
   return value;
 };
 const layout = oneOf('layout', opt('layout', 'square'), Object.keys(LAYOUTS));

@@ -236,3 +236,19 @@ test('cli --bg and --color replace the theme colours', () => {
     assert.match(e.stderr, /--color must be a hex colour/);
   }
 });
+
+test('cli suggests the closest choice for a typo', () => {
+  for (const [args, hint] of [
+    [['عمر', '--theme', 'lapiz'], /did you mean lapis\?/],
+    [['عمر', '--style', 'sold'], /did you mean solid\?/],
+    [['عمر', '--animte'], /did you mean --animate\?/],
+    [['عمر', '--colour', '#fff'], /did you mean --color\?/],
+  ]) {
+    const r = run(...args);
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, hint);
+  }
+  // Nothing close: no guess, just the list.
+  const r = run('عمر', '--layout', 'circle');
+  assert.doesNotMatch(r.stderr, /did you mean/);
+});
