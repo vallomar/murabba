@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `renderSVG` now escapes the colours of a theme object passed in by the caller (a value such as `#000" onload="…` used to land in the SVG as an attribute), falls back to Lapis colours when the palette is empty (it wrote `fill="undefined"`), and no longer treats a name like `toString` as a theme.
 - `renderSVG` with a negative or non-numeric `margin` wrote a broken `viewBox` (`NaN NaN NaN NaN`) that drew nothing; it now uses the default margin.
 - The `tile` layout of a word too short for the pinwheel (one letter with `--kashida 0`) left wide empty gaps between the copies; it now repeats the word at its own size.
 - `--out logo.png` (or any name that is not `.svg`) now stops with a message; it used to write SVG text into a file that image viewers could not open.

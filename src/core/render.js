@@ -45,7 +45,16 @@ function shape(c, style) {
  *               composed text, pass false to leave it out.
  */
 export function renderSVG(comp, opts = {}) {
-  const theme = typeof opts.theme === 'object' ? opts.theme : THEMES[opts.theme] || THEMES.lapis;
+  // A theme object comes from the caller, so its colours are escaped before they
+  // go into attributes, and a missing palette or frame falls back to Lapis.
+  const given = opts.theme && typeof opts.theme === 'object' ? opts.theme : (Object.hasOwn(THEMES, opts.theme ?? '') ? THEMES[opts.theme] : THEMES.lapis);
+  const palette = Array.isArray(given.palette) && given.palette.length ? given.palette : THEMES.lapis.palette;
+  const theme = {
+    ...given,
+    bg: esc(given.bg || THEMES.lapis.bg),
+    palette: palette.map(esc),
+    frame: esc(given.frame || palette[0]),
+  };
   const style = STYLES.includes(opts.style) ? opts.style : 'solid';
   const animate = !!opts.animate;
   const background = opts.background !== false;

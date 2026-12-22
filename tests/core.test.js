@@ -215,3 +215,12 @@ test('renderSVG ignores a negative or non-numeric margin', () => {
   for (const margin of [-50, 'abc', NaN, Infinity, null]) assert.equal(vb(renderSVG(c, { margin })), def, String(margin));
   assert.notEqual(vb(renderSVG(c, { margin: 0 })), def, 'margin 0 is still a tight crop');
 });
+
+test('renderSVG escapes theme colours and survives an empty palette', () => {
+  const c = compose('عمر');
+  const empty = renderSVG(c, { theme: { bg: '#000', palette: [], frame: '#fff' } });
+  assert.doesNotMatch(empty, /undefined/);
+  const bad = renderSVG(c, { theme: { bg: '#000" onload="x', palette: ['red'], frame: '#fff' } });
+  assert.doesNotMatch(bad, /onload="/);
+  assert.match(renderSVG(c, { theme: 'toString' }), /fill="#0d2252"/, 'an inherited name is not a theme');
+});
