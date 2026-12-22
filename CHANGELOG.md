@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `renderSVG` with a negative or non-numeric `margin` wrote a broken `viewBox` (`NaN NaN NaN NaN`) that drew nothing; it now uses the default margin.
 - The `tile` layout of a word too short for the pinwheel (one letter with `--kashida 0`) left wide empty gaps between the copies; it now repeats the word at its own size.
 - `--out logo.png` (or any name that is not `.svg`) now stops with a message; it used to write SVG text into a file that image viewers could not open.
 - Invisible marks in pasted text (right-to-left and left-to-right marks, the zero-width joiner, a byte-order mark) are no longer reported as "left out"; they are simply ignored. The Persian zero-width non-joiner now stops the join as it should (می‌خواهم).

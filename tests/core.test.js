@@ -207,3 +207,11 @@ test('tile of a word too short for a pinwheel repeats without gaps', () => {
   assert.deepEqual(t.size, [one.size[0] * 3, one.size[1] * 3]);
   assert.equal(t.cells.length, one.cells.length * 9);
 });
+
+test('renderSVG ignores a negative or non-numeric margin', () => {
+  const c = compose('عمر');
+  const vb = (svg) => /viewBox="([^"]+)"/.exec(svg)[1];
+  const def = vb(renderSVG(c));
+  for (const margin of [-50, 'abc', NaN, Infinity, null]) assert.equal(vb(renderSVG(c, { margin })), def, String(margin));
+  assert.notEqual(vb(renderSVG(c, { margin: 0 })), def, 'margin 0 is still a tight crop');
+});

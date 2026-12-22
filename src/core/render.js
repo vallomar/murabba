@@ -51,7 +51,11 @@ export function renderSVG(comp, opts = {}) {
   const background = opts.background !== false;
   const [W, H] = comp.size;
   const [ox, oy] = comp.origin || [0, 0];
-  const m = opts.margin ?? Math.max(2, Math.round(Math.max(W, H) * 0.06));
+  // A negative or non-numeric margin used to give a viewBox such as "NaN NaN NaN NaN"
+  // or a negative size, which draws nothing; fall back to the default instead.
+  const autoMargin = Math.max(2, Math.round(Math.max(W, H) * 0.06));
+  const m = Number.isFinite(Number(opts.margin)) && Number(opts.margin) >= 0 && opts.margin !== null && opts.margin !== ''
+    ? Number(opts.margin) : autoMargin;
   const vb = [ox - m, oy - m, W + 2 * m, H + 2 * m];
   // A bad width (negative, text, Infinity) used to land in the SVG as width="-5" or "NaN".
   const px = Number.isFinite(Number(opts.px)) && Number(opts.px) > 0 ? Number(opts.px) : 1024;
