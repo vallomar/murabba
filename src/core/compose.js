@@ -110,9 +110,12 @@ function build(text, opts) {
   const side = Math.max(b.w + b.h, b.w);
   if (layout === 'tile') {
     const n = 3;
+    // A short band is not a pinwheel: repeat it at its own size, or the
+    // pattern would have wide empty gaps between the copies.
+    const [sx, sy] = b.w <= b.h ? [b.w, b.h] : [side, side];
     for (let ty = 0; ty < n; ty++) for (let tx = 0; tx < n; tx++)
-      for (const c of sq) cells.push({ ...c, x: c.x + tx * side, y: c.y + ty * side });
-    return finish(cells, side * n, side * n, false);
+      for (const c of sq) cells.push({ ...c, x: c.x + tx * sx, y: c.y + ty * sy });
+    return finish(cells, sx * n, sy * n, false);
   }
   cells.push(...sq);
   if (b.w <= b.h) return finish(cells, b.w, b.h, withFrame); // short band: canvas hugs it

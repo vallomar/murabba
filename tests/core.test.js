@@ -200,3 +200,10 @@ test('invisible marks are dropped and the Persian ZWNJ stops a join', () => {
   assert.deepEqual(arabicForms(tokenize('می\u200cخواهم')).slice(0, 3), ['ini', 'fin', null]);
   assert.deepEqual(arabicForms(tokenize('میخواهم')).slice(0, 2), ['ini', 'med']);
 });
+
+test('tile of a word too short for a pinwheel repeats without gaps', () => {
+  const one = compose('ب', { layout: 'square', kashida: 0, frame: false });
+  const t = compose('ب', { layout: 'tile', kashida: 0 });
+  assert.deepEqual(t.size, [one.size[0] * 3, one.size[1] * 3]);
+  assert.equal(t.cells.length, one.cells.length * 9);
+});
