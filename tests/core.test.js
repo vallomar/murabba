@@ -239,3 +239,10 @@ test('a run of spaces, a tab or a line break makes one word gap', () => {
   assert.equal(band('عمر\t علي').w, one);
   assert.equal(band('Omar\nAli').w, band('Omar Ali').w);
 });
+
+test('compose takes a number as its digits and a missing word as empty', () => {
+  assert.deepEqual(compose(2026, { layout: 'band' }).cells, compose('2026', { layout: 'band' }).cells);
+  assert.equal(compose(null).empty, true);
+  assert.equal(compose(undefined).empty, true);
+  assert.equal(compose(undefined).text, '');
+});

@@ -79,7 +79,11 @@ function finish(cells, W, H, withFrame) {
  * @param {{layout?: 'square'|'band'|'mirror'|'tile', depth?: number, frame?: boolean}} opts
  */
 export function compose(text, opts = {}) {
-  return { ...build(text, opts), text: String(text).trim() };
+  // A number (compose(2026)) or a missing word (null, undefined) used to throw
+  // "text.trim is not a function"; a number is drawn as its digits and a missing
+  // word gives the same empty result as "".
+  const t = text == null ? '' : String(text);
+  return { ...build(t, opts || {}), text: t.trim() };
 }
 
 function build(text, opts) {

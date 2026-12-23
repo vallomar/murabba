@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `compose(2026)` and `compose(null)` threw `text.trim is not a function`; a number is now drawn as its digits, and a missing word gives the same empty result as `""`.
 - Several spaces in a row (a double space pasted by mistake, a tab, a line break) now make one word gap; each space used to add its own gap, so `عمر   علي` was drawn with a gap three times too wide.
 - A Latin phrase inside Arabic text kept its letters but swapped its words (`مرحبا Hello World` drew "World Hello"); the words now stay in order, as they do in an Arabic sentence.
 - `renderSVG` now escapes the colours of a theme object passed in by the caller (a value such as `#000" onload="…` used to land in the SVG as an attribute), falls back to Lapis colours when the palette is empty (it wrote `fill="undefined"`), and no longer treats a name like `toString` as a theme.
