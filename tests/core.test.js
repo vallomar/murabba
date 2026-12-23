@@ -232,3 +232,10 @@ test('a Latin phrase inside Arabic text keeps its word order', () => {
   assert.equal(order('عام 2026 AD'), '2026_AD_ماع');
   assert.equal(order('Hi عمر'), 'رمع_Hi');
 });
+
+test('a run of spaces, a tab or a line break makes one word gap', () => {
+  const one = band('عمر علي').w;
+  assert.equal(band('عمر   علي').w, one);
+  assert.equal(band('عمر\t علي').w, one);
+  assert.equal(band('Omar\nAli').w, band('Omar Ali').w);
+});

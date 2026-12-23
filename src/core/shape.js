@@ -60,7 +60,9 @@ export function arabicForms(tokens) {
  * joinLeft means the item connects to the item on its LEFT via the baseline.
  */
 export function layoutItems(text) {
-  const tokens = tokenize(text.trim());
+  // Several spaces in a row (or a tab, a line break) make one word gap, as in
+  // typed text; a double space pasted by mistake used to triple the gap.
+  const tokens = tokenize(text.trim()).filter((t, i, all) => !(/\s/.test(t) && /\s/.test(all[i - 1] ?? '')));
   const rtl = tokens.some((t) => ARABIC_RE.test(t));
   const forms = arabicForms(tokens);
 
