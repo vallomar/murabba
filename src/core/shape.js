@@ -79,9 +79,13 @@ export function layoutItems(text) {
   if (!rtl) return logical.map((it) => ({ ...it, joinLeft: false }));
 
   // RTL paragraph: reverse, but keep Latin runs left-to-right.
+  // A space between two Latin glyphs belongs to their run, so a phrase such as
+  // "Hello World" inside Arabic text keeps its order instead of becoming "World Hello".
+  const isLatin = (it) => it && it.kind === 'glyph' && !it.rtl;
+  const nextGlyph = (i) => logical.slice(i + 1).find((x) => x.kind !== 'space');
   const runs = [];
-  for (const it of logical) {
-    const latin = it.kind === 'glyph' && !it.rtl;
+  for (const [i, it] of logical.entries()) {
+    const latin = isLatin(it) || (it.kind === 'space' && runs.at(-1)?.latin && isLatin(nextGlyph(i)));
     const last = runs[runs.length - 1];
     if (last && last.latin === latin && latin) last.items.push(it);
     else runs.push({ latin, items: [it] });

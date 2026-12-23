@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { compose, renderSVG, THEMES, band, tokenize, arabicForms, ARABIC, LATIN, HEIGHT, unsupported } from '../src/core/index.js';
 import { toMatrix } from '../src/core/glyphs.js';
+import { layoutItems } from '../src/core/shape.js';
 
 const show = (b) => b.cells.map((r) => r.map((c) => (c ? '#' : '.')).join(''));
 
@@ -223,4 +224,11 @@ test('renderSVG escapes theme colours and survives an empty palette', () => {
   const bad = renderSVG(c, { theme: { bg: '#000" onload="x', palette: ['red'], frame: '#fff' } });
   assert.doesNotMatch(bad, /onload="/);
   assert.match(renderSVG(c, { theme: 'toString' }), /fill="#0d2252"/, 'an inherited name is not a theme');
+});
+
+test('a Latin phrase inside Arabic text keeps its word order', () => {
+  const order = (t) => layoutItems(t).map((i) => (i.kind === 'space' ? '_' : i.token)).join('');
+  assert.equal(order('مرحبا Hello World'), 'Hello_World_ابحرم');
+  assert.equal(order('عام 2026 AD'), '2026_AD_ماع');
+  assert.equal(order('Hi عمر'), 'رمع_Hi');
 });
