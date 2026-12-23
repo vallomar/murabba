@@ -22,7 +22,12 @@ const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margi
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 // A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
-const readStdin = () => { try { return readFileSync(0, 'utf8').trim(); } catch { return ''; } };
+// With nothing piped in, stdin is the terminal and reading it would wait
+// forever without a word, so stop and say how to pipe the word in.
+const readStdin = () => {
+  if (process.stdin.isTTY) { console.error('murabba: "-" reads the word from a pipe, e.g. echo عمر | murabba -'); process.exit(1); }
+  try { return readFileSync(0, 'utf8').trim(); } catch { return ''; }
+};
 const text = word === '-' ? readStdin() : word;
 
 const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `murabba -` typed at a terminal with nothing piped in waited forever without a word; it now stops and shows how to pipe the word in.
 - `compose(2026)` and `compose(null)` threw `text.trim is not a function`; a number is now drawn as its digits, and a missing word gives the same empty result as `""`.
 - Several spaces in a row (a double space pasted by mistake, a tab, a line break) now make one word gap; each space used to add its own gap, so `عمر   علي` was drawn with a gap three times too wide.
 - A Latin phrase inside Arabic text kept its letters but swapped its words (`مرحبا Hello World` drew "World Hello"); the words now stay in order, as they do in an Arabic sentence.
