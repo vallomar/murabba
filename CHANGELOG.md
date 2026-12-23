@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- A shared link with `f=false` (or `off`, `no`) kept the frame on, because only `f=0` turned it off; these now turn it off too.
 - A shared link with a long text was cut at 60 UTF-16 units, which could split an emoji in half and leave a broken character; it is now cut at 60 characters.
 - `murabba -` typed at a terminal with nothing piped in waited forever without a word; it now stops and shows how to pipe the word in.
 - `compose(2026)` and `compose(null)` threw `text.trim is not a function`; a number is now drawn as its digits, and a missing word gives the same empty result as `""`.

@@ -34,3 +34,8 @@ test('a long text is cut by characters, never in half an emoji', () => {
   assert.ok(s.text.endsWith('😀'));
   assert.equal(s.text.length, 61); // 59 letters + one whole emoji (2 UTF-16 units)
 });
+
+test('f=false and f=off also turn the frame off', () => {
+  for (const v of ['0', 'false', 'FALSE', 'off', 'no']) assert.equal(readState('f=' + v, base).frame, false, v);
+  assert.equal(readState('f=1', base).frame, true);
+});
