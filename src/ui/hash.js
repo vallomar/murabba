@@ -22,7 +22,8 @@ const intIn = (v, [lo, hi]) => {
 export function readState(hash, state) {
   const p = new URLSearchParams(String(hash).replace(/^#/, ''));
   const next = { ...state };
-  if (p.has('t')) next.text = p.get('t').slice(0, 60);
+  // Cut by characters, not UTF-16 units, so a link never ends in half an emoji.
+  if (p.has('t')) next.text = [...p.get('t')].slice(0, 60).join('');
   if (LAYOUTS.includes(p.get('l'))) next.layout = p.get('l');
   if (p.has('d')) next.depth = intIn(p.get('d'), DEPTH) ?? next.depth;
   if (p.has('k')) next.kashida = intIn(p.get('k'), KASHIDA) ?? next.kashida;

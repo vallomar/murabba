@@ -27,3 +27,10 @@ test('readState does not change the state it is given', () => {
   readState('l=band', base);
   assert.deepEqual(base, copy);
 });
+
+test('a long text is cut by characters, never in half an emoji', () => {
+  const s = readState('t=' + encodeURIComponent('a'.repeat(59) + '😀😀'), base);
+  assert.equal([...s.text].length, 60);
+  assert.ok(s.text.endsWith('😀'));
+  assert.equal(s.text.length, 61); // 59 letters + one whole emoji (2 UTF-16 units)
+});
