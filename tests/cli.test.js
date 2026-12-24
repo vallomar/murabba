@@ -116,6 +116,17 @@ test('cli says which option is missing its value', () => {
   }
 });
 
+test('cli treats an empty option value as missing', () => {
+  for (const args of [['عمر', '--out', ''], ['عمر', '--theme='], ['عمر', '-o', ' '], ['عمر', '--bg', '']]) {
+    const r = run(...args);
+    const name = args[1] === '-o' ? '--out' : args[1].replace('=', '');
+    assert.equal(r.status, 1, args.join(' '));
+    assert.match(r.stderr, new RegExp(`${name} needs a value`));
+    assert.doesNotMatch(r.stderr, /ENOENT|cannot write/);
+    assert.equal(r.stdout, '');
+  }
+});
+
 test('cli checks --kashida', () => {
   for (const bad of ['wide', '-3', '2.5', '5000']) {
     const r = run('KUFI', '--layout', 'band', '--kashida', bad);
@@ -159,7 +170,7 @@ test('cli accepts --name=value as well as --name value', () => {
   assert.match(bad.stderr, /unknown --theme "purple"/);
   const empty = run('عمر', '--theme=');
   assert.notEqual(empty.status, 0);
-  assert.match(empty.stderr, /unknown --theme ""/);
+  assert.match(empty.stderr, /--theme needs a value/);
 });
 
 test('cli reads the word from stdin when given -', () => {

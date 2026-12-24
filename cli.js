@@ -95,11 +95,12 @@ for (const a of args) {
     fail(`unknown option ${a}${guess ? ` (did you mean --${guess}?)` : ''} (see murabba --help)`);
   }
 }
-// A value option at the end, or followed by another option, has no value:
-// say so instead of reporting "undefined" or "--animate" as a bad value.
+// A value option at the end, followed by another option, or given an empty
+// value (`--out ""`, `--theme=`) has no value: say so instead of reporting
+// "undefined" or "--animate" as a bad value, or failing to write a file named "".
 args.forEach((a, i) => {
   const next = args[i + 1];
-  if (a.startsWith('--') && VALUE_OPTS.includes(a.slice(2)) && (next === undefined || next.startsWith('--'))) {
+  if (a.startsWith('--') && VALUE_OPTS.includes(a.slice(2)) && (next === undefined || next.trim() === '' || next.startsWith('--'))) {
     fail(`${a} needs a value (see murabba --help)`);
   }
 });
