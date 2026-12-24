@@ -139,11 +139,19 @@ export const LATIN = {
   9: T('#####', '#...#', '#...#', '#####', '....#', '....#', '#####'),
   '-': T('###'),
   '.': T('#'),
+  ',': T('#', '#'),
+  ':': T('#', '.', '.', '#'),
   '!': T('#', '#', '#', '#', '#', '.', '#'),
   '?': T('#####', '....#', '....#', '..###', '..#..', '.....', '..#..'),
   // The Arabic question mark faces the other way, as it does in print.
   '؟': T('#####', '#....', '#....', '###..', '..#..', '.....', '..#..'),
 };
+
+// The Arabic comma and semicolon (، ؛) use the same shapes as , and ;
+// at this size, one cell wide, there is no way to turn them round.
+LATIN['،'] = LATIN[','];
+LATIN[';'] = T('#', '.', '.', '#', '#');
+LATIN['؛'] = LATIN[';'];
 
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.

@@ -274,3 +274,11 @@ test('! ? and the Arabic ؟ have glyphs, and ؟ ends an Arabic word on its left'
   assert.equal(rows[0].slice(0, 5), '#####');
   assert.equal(rows[5].slice(0, 5), '.....');
 });
+
+test(', : ; and the Arabic ، ؛ have glyphs', () => {
+  assert.deepEqual(unsupported('Nouakchott, 2026: yes; نواكشوط، نعم؛'), []);
+  assert.deepEqual(show(band('،')), show(band(',')));
+  assert.deepEqual(show(band('؛')), show(band(';')));
+  // a comma sits on the baseline like a full stop, one cell taller
+  assert.deepEqual(show(band(',')).map((r) => r === '#'), [false, false, false, false, false, true, true]);
+});
