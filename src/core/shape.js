@@ -31,12 +31,15 @@ export function tokenize(text) {
 }
 
 const isArabic = (t) => t in ARABIC;
+// Latin glyph for a token. An accented letter (é, Ñ, ç, ö...) uses the glyph of
+// its base letter, so "Café" is drawn as CAFE instead of losing its last letter.
+const latinGlyph = (t) => LATIN[t.toUpperCase()] || LATIN[t.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()];
 
 /** Characters of `text` that have no glyph and would be left out (each listed once). */
 export function unsupported(text) {
   const seen = new Set();
   for (const t of tokenize(String(text))) {
-    if (/\s/.test(t) || t === ZWNJ || isArabic(t) || LATIN[t.toUpperCase()]) continue;
+    if (/\s/.test(t) || t === ZWNJ || isArabic(t) || latinGlyph(t)) continue;
     seen.add(t);
   }
   return [...seen];
@@ -74,7 +77,7 @@ export function layoutItems(text) {
       return { kind: 'glyph', rtl: true, m: toMatrix(ARABIC[t][forms[i]]),
                joinNext: forms[i] === 'ini' || forms[i] === 'med', token: t };
     }
-    const g = LATIN[t.toUpperCase()];
+    const g = latinGlyph(t);
     if (!g) return null; // unsupported character: skipped
     return { kind: 'glyph', rtl: false, m: toMatrix(g), joinNext: false, token: t };
   }).filter(Boolean);

@@ -255,3 +255,12 @@ test('Maghrebi letters (ڭ ݣ ڨ ڧ ڢ) are drawn with the rasm of their base le
   // A word of Arabic Supplement letters alone is still laid out right to left.
   assert.deepEqual(show(band('ݣݣ')), show(band('كك')));
 });
+
+test('accented Latin letters use the glyph of their base letter', () => {
+  assert.deepEqual(show(band('Café')), show(band('CAFE')));
+  assert.deepEqual(show(band('Ñoño')), show(band('NONO')));
+  assert.deepEqual(show(band('Ça')), show(band('CA')));
+  assert.deepEqual(unsupported('Crème brûlée'), []);
+  // decomposed input (e + combining acute) is the same as the composed letter
+  assert.deepEqual(show(band('Cafe\u0301')), show(band('CAFE')));
+});
