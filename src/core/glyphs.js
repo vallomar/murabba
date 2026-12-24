@@ -86,6 +86,13 @@ export const ARABIC = {
   'ہ': { ini: S.hehIni, med: S.hehMed, fin: S.hehIso, iso: S.hehIso }, // heh goal
   'ۀ': all(S.hehIso),
   'ے': all(S.yaIso), // Urdu yeh barree: only ever final or isolated
+
+  // Maghrebi letters, as written in Morocco, Algeria, Tunisia and Mauritania
+  // (Hassaniya): the "g" letters ڭ and ݣ share the rasm of kaf, ڨ and the
+  // Maghrebi qaf ڧ that of qaf, and the Maghrebi feh ڢ that of feh.
+  'ڭ': pair(S.kafIni, S.kafIso), 'ݣ': pair(S.kafIni, S.kafIso),
+  'ڨ': pair(S.faIni, S.qafIso), 'ڧ': pair(S.faIni, S.qafIso),
+  'ڢ': pair(S.faIni, S.faIso),
 };
 
 // Letters that never connect to the following letter.

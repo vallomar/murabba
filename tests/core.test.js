@@ -246,3 +246,12 @@ test('compose takes a number as its digits and a missing word as empty', () => {
   assert.equal(compose(undefined).empty, true);
   assert.equal(compose(undefined).text, '');
 });
+
+test('Maghrebi letters (ڭ ݣ ڨ ڧ ڢ) are drawn with the rasm of their base letter', () => {
+  assert.deepEqual(unsupported('ڭ ݣ ڨ ڧ ڢ'), []);
+  assert.deepEqual(show(band('ݣال')), show(band('كال')), 'ݣ is drawn like ك');
+  assert.deepEqual(show(band('ڨلب')), show(band('قلب')), 'ڨ is drawn like ق');
+  assert.deepEqual(show(band('ڢم')), show(band('فم')), 'ڢ is drawn like ف');
+  // A word of Arabic Supplement letters alone is still laid out right to left.
+  assert.deepEqual(show(band('ݣݣ')), show(band('كك')));
+});

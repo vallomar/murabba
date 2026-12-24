@@ -3,7 +3,8 @@
 
 import { ARABIC, LATIN, HEIGHT, BASELINE, RIGHT_JOINING, NON_JOINING, toMatrix } from './glyphs.js';
 
-const ARABIC_RE = /[؀-ۿ]/;
+// Arabic and Arabic Supplement (U+0750–U+077F, which holds letters such as ݣ).
+const ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F]/;
 const DIACRITICS = /[ً-ٰٟۖ-ۭ]/g;
 const ALEFS = new Set(['ا', 'أ', 'إ', 'آ', 'ٱ']);
 const WORD_GAP = 3;
