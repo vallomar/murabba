@@ -186,10 +186,10 @@ test('cli rejects a value on a switch and unknown short options', () => {
 });
 
 test('cli warns about characters it leaves out', () => {
-  const r = run('KUFI!', '--theme', 'ink');
+  const r = run('KUFI&', '--theme', 'ink');
   assert.equal(r.status, 0, r.stderr);
   assert.ok(r.stdout.startsWith('<svg'));
-  assert.match(r.stderr, /left out "!"/);
+  assert.match(r.stderr, /left out "&"/);
   assert.equal(run('KUFI').stderr, '');
 });
 

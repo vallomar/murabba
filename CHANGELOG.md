@@ -28,6 +28,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- Glyphs for `!`, `?` and the Arabic question mark `؟` (which faces the other way, as in print), so a slogan such as `كيف؟` or `Why?` no longer loses its last mark.
 - Maghrebi letters, as written in Morocco, Algeria, Tunisia and Mauritania (Hassaniya): ڭ and ݣ (g) are drawn like ك, ڨ and ڧ like ق, and ڢ like ف. A word written only in Arabic Supplement letters (such as ݣ) is now laid out right to left too.
 - A typo in an option or a choice now gets a suggestion: `--theme lapiz` says `did you mean lapis?`, `--animte` says `did you mean --animate?`.
 - `--bg` and `--color` CLI options: use your own background and ink colours (hex) instead of the theme's, e.g. for brand colours.

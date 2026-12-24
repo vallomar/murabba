@@ -150,8 +150,8 @@ test('unsupported lists characters that have no glyph, once each', async () => {
   const { unsupported } = await import('../src/core/index.js');
   assert.deepEqual(unsupported('عمر'), []);
   assert.deepEqual(unsupported('Kufi 2026'), []);
-  assert.deepEqual(unsupported('Hi! Hi!'), ['!']);
-  assert.deepEqual(unsupported('سلام ☃?'), ['☃', '?']);
+  assert.deepEqual(unsupported('Hi& Hi&'), ['&']);
+  assert.deepEqual(unsupported('سلام ☃#'), ['☃', '#']);
   assert.deepEqual(unsupported('A-B.'), [], '- and . have glyphs');
   assert.deepEqual(unsupported('مُحَمَّد'), [], 'harakat are dropped on purpose, not reported');
 });
@@ -263,4 +263,14 @@ test('accented Latin letters use the glyph of their base letter', () => {
   assert.deepEqual(unsupported('Crème brûlée'), []);
   // decomposed input (e + combining acute) is the same as the composed letter
   assert.deepEqual(show(band('Cafe\u0301')), show(band('CAFE')));
+});
+
+test('! ? and the Arabic ؟ have glyphs, and ؟ ends an Arabic word on its left', () => {
+  assert.deepEqual(unsupported('Hello! Why? كيف؟'), []);
+  const q = show(band('?')), aq = show(band('؟'));
+  assert.deepEqual(aq, q.map((r) => [...r].reverse().join('')), '؟ mirrors ?');
+  // In right-to-left text the question mark comes after the word, so on its left.
+  const rows = show(band('كيف؟'));
+  assert.equal(rows[0].slice(0, 5), '#####');
+  assert.equal(rows[5].slice(0, 5), '.....');
 });

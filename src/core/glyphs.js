@@ -139,6 +139,10 @@ export const LATIN = {
   9: T('#####', '#...#', '#...#', '#####', '....#', '....#', '#####'),
   '-': T('###'),
   '.': T('#'),
+  '!': T('#', '#', '#', '#', '#', '.', '#'),
+  '?': T('#####', '....#', '....#', '..###', '..#..', '.....', '..#..'),
+  // The Arabic question mark faces the other way, as it does in print.
+  '؟': T('#####', '#....', '#....', '###..', '..#..', '.....', '..#..'),
 };
 
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
