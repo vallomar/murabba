@@ -168,6 +168,13 @@ LATIN["'"] = T('#', '#', '.', '.', '.', '.', '.');
 LATIN['’'] = LATIN["'"];
 LATIN['ʼ'] = LATIN["'"];
 
+// The Urdu full stop ۔ ends a sentence like "."; the Arabic decimal and
+// thousands separators (٫ ٬), used in numbers such as ٣٫٥ or ١٬٠٠٠, are drawn
+// as a comma, the closest mark at one cell wide.
+LATIN['۔'] = LATIN['.'];
+LATIN['٫'] = LATIN[','];
+LATIN['٬'] = LATIN[','];
+
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.
 for (const set of ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹']) [...set].forEach((d, i) => { LATIN[d] = LATIN[i]; });

@@ -324,3 +324,12 @@ test("an apostrophe (' ’ ʼ) is drawn at the top of the band", () => {
   // it takes a column of its own, so the name is wider than without it
   assert.ok(band("O'NEIL").w > band('ONEIL').w);
 });
+
+test('the Urdu full stop ۔ and the Arabic number separators ٫ ٬ have glyphs', () => {
+  assert.deepEqual(unsupported('ہے۔ ٣٫٥ ١٬٠٠٠'), []);
+  assert.deepEqual(show(band('۔')), show(band('.')));
+  assert.deepEqual(show(band('٫')), show(band(',')));
+  assert.deepEqual(show(band('٬')), show(band(',')));
+  // a number keeps its separator: three digits, one mark
+  assert.equal(band('٣٫٥').w, band('3,5').w);
+});

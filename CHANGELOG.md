@@ -30,6 +30,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- The Urdu full stop `۔` and the Arabic decimal and thousands separators `٫` `٬` (as in `٣٫٥` or `١٬٠٠٠`) are drawn, as a full stop and a comma.
 - Apostrophes, straight or curly (`'` `’` `ʼ`), hang from the top of the band, so `O'Neil` or `Qur’an` keeps its mark instead of the CLI reporting it as left out.
 - More letters of Urdu, Kurdish, Uyghur and Pashto: the Urdu heh ھ (as in بھائی), the waws ۆ ۇ ۈ ۋ ۉ, the yehs ې and ۍ, and ڥ, each drawn with its base letter's shape and joining the right way.
 - Animated SVGs respect the "reduce motion" setting: viewers who turned it on see the finished logo at once instead of every cell spinning in.
