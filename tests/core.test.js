@@ -295,3 +295,12 @@ test('a neon logo names its glow filter after its blur, so two logos on one page
   // the same design gives the same id, so re-exports stay identical
   assert.equal(id(renderSVG(compose('عمر', { depth: 3 }), { theme: 'neon' })), id(big));
 });
+
+test('an animated logo shows at once, finished, when the viewer asks for reduced motion', () => {
+  const svg = renderSVG(compose('KUFI'), { animate: true });
+  const m = /@media \(prefers-reduced-motion:reduce\)\{([^}]*\})\}/.exec(svg);
+  assert.ok(m, 'has a reduced-motion rule');
+  assert.match(m[1], /animation:none/);
+  assert.match(m[1], /opacity:1/, 'cells start at opacity 0, so they must be shown again');
+  assert.ok(!renderSVG(compose('KUFI')).includes('prefers-reduced-motion'), 'still images need no rule');
+});

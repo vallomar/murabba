@@ -30,6 +30,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- Animated SVGs respect the "reduce motion" setting: viewers who turned it on see the finished logo at once instead of every cell spinning in.
 - Glyphs for `,` `:` `;` and the Arabic comma and semicolon `،` `؛`, so a name with a place or a date (`نواكشوط، 2026`) is drawn whole.
 - Glyphs for `!`, `?` and the Arabic question mark `؟` (which faces the other way, as in print), so a slogan such as `كيف؟` or `Why?` no longer loses its last mark.
 - Maghrebi letters, as written in Morocco, Algeria, Tunisia and Mauritania (Hassaniya): ڭ and ݣ (g) are drawn like ك, ڨ and ڧ like ق, and ڢ like ف. A word written only in Arabic Supplement letters (such as ݣ) is now laid out right to left too.

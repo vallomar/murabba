@@ -92,7 +92,9 @@ export function renderSVG(comp, opts = {}) {
   const glowId = `murabba-glow-${String(blur).replace('.', '_')}`;
   if (theme.glow) defs.push(`<filter id="${glowId}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
   if (animate) {
-    defs.push(`<style>.k>*{opacity:0;transform-box:fill-box;transform-origin:center;animation:k .7s cubic-bezier(.2,.8,.2,1.2) forwards}@keyframes k{from{opacity:0;transform:scale(.2) rotate(45deg)}to{opacity:1;transform:none}}</style>`);
+    // People who turned on "reduce motion" see the finished logo at once
+    // instead of every cell spinning in.
+    defs.push(`<style>.k>*{opacity:0;transform-box:fill-box;transform-origin:center;animation:k .7s cubic-bezier(.2,.8,.2,1.2) forwards}@keyframes k{from{opacity:0;transform:scale(.2) rotate(45deg)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.k>*{animation:none;opacity:1}}</style>`);
   }
   if (defs.length) parts.push(`<defs>${defs.join('')}</defs>`);
   if (background) parts.push(`<rect x="${f(vb[0])}" y="${f(vb[1])}" width="${f(vb[2])}" height="${f(vb[3])}" fill="${theme.bg}"/>`);
