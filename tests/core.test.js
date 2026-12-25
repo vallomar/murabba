@@ -314,3 +314,13 @@ test('Urdu ھ, Kurdish and Uyghur waws, ې ۍ and ڥ are drawn by the rasm of th
   assert.deepEqual(arabicForms(tokenize('ۍب')), ['iso', 'iso'], 'ۍ does not join the letter after it');
   assert.deepEqual(show(band('ڥم')), show(band('فم')));
 });
+
+test("an apostrophe (' ’ ʼ) is drawn at the top of the band", () => {
+  assert.deepEqual(unsupported("O'Neil Qur’an Hawaiʼi"), []);
+  const rows = show(band("'"));
+  assert.deepEqual(rows, ['#', '#', '.', '.', '.', '.', '.']);
+  assert.deepEqual(show(band('O’NEIL')), show(band("O'NEIL")));
+  assert.deepEqual(show(band('OʼNEIL')), show(band("O'NEIL")));
+  // it takes a column of its own, so the name is wider than without it
+  assert.ok(band("O'NEIL").w > band('ONEIL').w);
+});

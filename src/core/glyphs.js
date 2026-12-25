@@ -162,6 +162,12 @@ LATIN['،'] = LATIN[','];
 LATIN[';'] = T('#', '.', '.', '#', '#');
 LATIN['؛'] = LATIN[';'];
 
+// An apostrophe hangs from the top of the band (O'NEIL, QUR'AN); the curly one
+// (’) that phones and word processors type, and the letter apostrophe ʼ, too.
+LATIN["'"] = T('#', '#', '.', '.', '.', '.', '.');
+LATIN['’'] = LATIN["'"];
+LATIN['ʼ'] = LATIN["'"];
+
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.
 for (const set of ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹']) [...set].forEach((d, i) => { LATIN[d] = LATIN[i]; });
