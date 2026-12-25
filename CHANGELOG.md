@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- Several neon logos inlined in one web page now each keep their own glow: the filter was always called `glow`, so every logo after the first used the first one's blur.
 - An option given an empty value (`--out ""`, `--theme=`) now says `--out needs a value`; `--out ""` used to fail with `cannot write : ENOENT`.
 - Accented Latin letters (é, ñ, ç, ö, â...) were left out, so `Café` was drawn as CAF; they now use the glyph of their base letter.
 - A shared link with `f=false` (or `off`, `no`) kept the frame on, because only `f=0` turned it off; these now turn it off too.

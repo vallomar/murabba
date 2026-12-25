@@ -282,3 +282,16 @@ test(', : ; and the Arabic ، ؛ have glyphs', () => {
   // a comma sits on the baseline like a full stop, one cell taller
   assert.deepEqual(show(band(',')).map((r) => r === '#'), [false, false, false, false, false, true, true]);
 });
+
+test('a neon logo names its glow filter after its blur, so two logos on one page keep their own', () => {
+  const small = renderSVG(compose('عمر', { layout: 'band' }), { theme: 'neon' });
+  const big = renderSVG(compose('عمر', { depth: 3 }), { theme: 'neon' });
+  const id = (svg) => /<filter id="([^"]+)"/.exec(svg)[1];
+  assert.notEqual(id(small), id(big));
+  for (const svg of [small, big]) {
+    assert.ok(svg.includes(`filter="url(#${id(svg)})"`), 'cells use the filter defined in the same SVG');
+    assert.ok(!svg.includes('url(#glow)'));
+  }
+  // the same design gives the same id, so re-exports stay identical
+  assert.equal(id(renderSVG(compose('عمر', { depth: 3 }), { theme: 'neon' })), id(big));
+});

@@ -85,7 +85,12 @@ export function renderSVG(comp, opts = {}) {
   parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(' ')}" width="${width}" height="${height}" shape-rendering="geometricPrecision"${title ? ' role="img"' : ''}>`);
   if (title) parts.push(`<title>${esc(title)}</title>`);
   const defs = [];
-  if (theme.glow) defs.push(`<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${f(Math.max(W, H) * 0.004 + 0.15)}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+  // The blur grows with the design, and ids are shared by every SVG inlined in
+  // one HTML page: with a plain id="glow", a second logo on the page used the
+  // first one's blur. Naming the filter after its blur keeps each one right.
+  const blur = f(Math.max(W, H) * 0.004 + 0.15);
+  const glowId = `murabba-glow-${String(blur).replace('.', '_')}`;
+  if (theme.glow) defs.push(`<filter id="${glowId}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
   if (animate) {
     defs.push(`<style>.k>*{opacity:0;transform-box:fill-box;transform-origin:center;animation:k .7s cubic-bezier(.2,.8,.2,1.2) forwards}@keyframes k{from{opacity:0;transform:scale(.2) rotate(45deg)}to{opacity:1;transform:none}}</style>`);
   }
@@ -96,11 +101,11 @@ export function renderSVG(comp, opts = {}) {
     if (style === 'solid' && !animate) {
       // one path per colour: adjacent squares are filled together, so no seams at all
       const d = cells.map((c) => `M${f(c.x)} ${f(c.y)}h${f(c.s)}v${f(c.s)}h${f(-c.s)}z`).join('');
-      parts.push(`<path fill="${color}"${theme.glow ? ' filter="url(#glow)"' : ''} d="${d}"/>`);
+      parts.push(`<path fill="${color}"${theme.glow ? ` filter="url(#${glowId})"` : ''} d="${d}"/>`);
       continue;
     }
     const paint = style === 'outline' ? `stroke="${color}"` : `fill="${color}"`;
-    parts.push(`<g ${paint}${theme.glow ? ' filter="url(#glow)"' : ''}${animate ? ' class="k"' : ''}>`);
+    parts.push(`<g ${paint}${theme.glow ? ` filter="url(#${glowId})"` : ''}${animate ? ' class="k"' : ''}>`);
     for (const c of cells) {
       let el = shape(c, style);
       if (animate) {
