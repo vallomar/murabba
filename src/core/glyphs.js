@@ -93,10 +93,19 @@ export const ARABIC = {
   'ڭ': pair(S.kafIni, S.kafIso), 'ݣ': pair(S.kafIni, S.kafIso),
   'ڨ': pair(S.faIni, S.qafIso), 'ڧ': pair(S.faIni, S.qafIso),
   'ڢ': pair(S.faIni, S.faIso),
+
+  // More letters of Urdu, Kurdish, Uyghur and Pashto, again by their rasm:
+  // the Urdu "do-chashmi" heh ھ (بھائی) takes the forms of ه; the waws with
+  // marks (ۆ ۇ ۈ ۋ ۉ) are و; ې and ۍ are ي; the Kurdish ڤ written as ڥ is ف.
+  'ھ': { ini: S.hehIni, med: S.hehMed, fin: S.hehIso, iso: S.hehIso },
+  'ۆ': all(S.waw), 'ۇ': all(S.waw), 'ۈ': all(S.waw), 'ۋ': all(S.waw), 'ۉ': all(S.waw),
+  'ې': pair(S.tooth, S.yaIso),
+  'ۍ': all(S.yaIso), // Pashto: joins only to the letter before it
+  'ڥ': pair(S.faIni, S.faIso),
 };
 
 // Letters that never connect to the following letter.
-export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀے', 'لا']);
+export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۆۇۈۋۉۍ', 'لا']);
 export const NON_JOINING = new Set(['ء']);
 
 // ---------------------------------------------------------------- Latin & digits

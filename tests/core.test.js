@@ -304,3 +304,13 @@ test('an animated logo shows at once, finished, when the viewer asks for reduced
   assert.match(m[1], /opacity:1/, 'cells start at opacity 0, so they must be shown again');
   assert.ok(!renderSVG(compose('KUFI')).includes('prefers-reduced-motion'), 'still images need no rule');
 });
+
+test('Urdu ھ, Kurdish and Uyghur waws, ې ۍ and ڥ are drawn by the rasm of their base letter', () => {
+  assert.deepEqual(unsupported('بھائی ۆ ۇ ۈ ۋ ۉ ې ۍ ڥ'), []);
+  assert.deepEqual(show(band('بھب')), show(band('بهب')), 'ھ joins on both sides like ه');
+  assert.deepEqual(show(band('كۆر')), show(band('كور')), 'ۆ is a waw that does not join the next letter');
+  assert.deepEqual(show(band('بېب')), show(band('بيب')), 'ې joins on both sides like ي');
+  assert.deepEqual(show(band('بۍ')), show(band('بي')), 'ۍ ends a word like ي');
+  assert.deepEqual(arabicForms(tokenize('ۍب')), ['iso', 'iso'], 'ۍ does not join the letter after it');
+  assert.deepEqual(show(band('ڥم')), show(band('فم')));
+});
