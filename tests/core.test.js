@@ -353,3 +353,11 @@ test('full-width letters, digits and marks are drawn like the ordinary ones', ()
   // the full-width space is a word gap like any other space
   assert.deepEqual(show(band('ＡＢ　Ｃ')), show(band('AB C')));
 });
+
+test('dashes, the minus sign and the ellipsis have glyphs', () => {
+  assert.deepEqual(unsupported('2020–2026 Omar — Kufi −5 wait…'), []);
+  for (const d of '‐‑‒–−') assert.deepEqual(show(band(`A${d}B`)), show(band('A-B')), `${d} is drawn as -`);
+  assert.deepEqual(show(band('—')), [...Array(6).fill('.....'), '#####']);
+  assert.ok(band('A—B').w > band('A-B').w, 'the em dash is longer than the hyphen');
+  assert.deepEqual(show(band('…'))[6], '#.#.#');
+});

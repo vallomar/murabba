@@ -175,6 +175,14 @@ LATIN['۔'] = LATIN['.'];
 LATIN['٫'] = LATIN[','];
 LATIN['٬'] = LATIN[','];
 
+// Dashes: the hyphen-like ones (‐ ‑ ‒ – and the minus sign −) are drawn as "-";
+// the long em dash — (and the horizontal bar ―) is a longer bar, as in "Omar — 2026".
+// The ellipsis … is three dots with the usual one-cell gaps.
+for (const d of '‐‑‒–−') LATIN[d] = LATIN['-'];
+LATIN['—'] = T('#####');
+LATIN['―'] = LATIN['—'];
+LATIN['…'] = T('#.#.#');
+
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.
 for (const set of ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹']) [...set].forEach((d, i) => { LATIN[d] = LATIN[i]; });
