@@ -32,6 +32,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- Kurdish (Sorani) letters `ڵ` `ڕ` `ێ` `ە` and the Urdu `ۃ`, drawn with the shape of their base letter (ل ر ي ه ة) and joining the right way, so `کوردە` or `گوڵ` is no longer cut short.
 - Dashes and the ellipsis: `–` `‐` `‒` and the minus sign `−` are drawn as `-`, the em dash `—` as a longer bar, and `…` as three dots, so `2020–2026` or `Omar — Kufi` is drawn whole.
 - The Urdu full stop `۔` and the Arabic decimal and thousands separators `٫` `٬` (as in `٣٫٥` or `١٬٠٠٠`) are drawn, as a full stop and a comma.
 - Apostrophes, straight or curly (`'` `’` `ʼ`), hang from the top of the band, so `O'Neil` or `Qur’an` keeps its mark instead of the CLI reporting it as left out.

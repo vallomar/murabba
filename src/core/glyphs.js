@@ -102,10 +102,19 @@ export const ARABIC = {
   'ې': pair(S.tooth, S.yaIso),
   'ۍ': all(S.yaIso), // Pashto: joins only to the letter before it
   'ڥ': pair(S.faIni, S.faIso),
+
+  // Kurdish (Sorani) letters, again by their rasm: ڵ is a lam, ڕ a reh and ێ a
+  // yeh, each with a small mark; ە (the vowel e, as in کوردە) is a heh that only
+  // ever joins the letter before it. The Urdu teh marbuta goal ۃ is drawn like ة.
+  'ڵ': pair(S.tall, S.lamIso),
+  'ڕ': all(S.ra),
+  'ێ': pair(S.tooth, S.yaIso),
+  'ە': all(S.hehIso),
+  'ۃ': all(S.hehIso),
 };
 
 // Letters that never connect to the following letter.
-export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۆۇۈۋۉۍ', 'لا']);
+export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۆۇۈۋۉۍڕەۃ', 'لا']);
 export const NON_JOINING = new Set(['ء']);
 
 // ---------------------------------------------------------------- Latin & digits

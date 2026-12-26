@@ -361,3 +361,14 @@ test('dashes, the minus sign and the ellipsis have glyphs', () => {
   assert.ok(band('A—B').w > band('A-B').w, 'the em dash is longer than the hyphen');
   assert.deepEqual(show(band('…'))[6], '#.#.#');
 });
+
+test('Kurdish ڵ ڕ ێ ە and the Urdu ۃ are drawn by the rasm of their base letter', () => {
+  assert.deepEqual(unsupported('کوردە گوڵ ڕۆژ نێو ۃ'), []);
+  assert.deepEqual(show(band('گوڵ')), show(band('گول')), 'ڵ is a lam');
+  assert.deepEqual(show(band('بڵب')), show(band('بلب')), 'ڵ joins on both sides like ل');
+  assert.deepEqual(show(band('ڕۆژ')), show(band('رۆژ')), 'ڕ is a reh');
+  assert.deepEqual(show(band('نێو')), show(band('نيو')), 'ێ joins like ي');
+  assert.deepEqual(arabicForms(tokenize('بەب')), ['ini', 'fin', 'iso'], 'ە joins the letter before it only');
+  assert.deepEqual(arabicForms(tokenize('بڕب')), ['ini', 'fin', 'iso'], 'ڕ does not join the letter after it');
+  assert.deepEqual(show(band('بۃ')), show(band('بة')));
+});
