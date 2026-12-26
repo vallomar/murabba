@@ -344,3 +344,12 @@ test('ß, Œ, Æ and the Latin ligatures are drawn as the letters they stand for
   assert.deepEqual(show(band('ﬁne')), show(band('FINE')));
   assert.deepEqual(show(band('ﬃ')), show(band('FFI')));
 });
+
+test('full-width letters, digits and marks are drawn like the ordinary ones', () => {
+  assert.deepEqual(unsupported('ＫＵＦＩ　２０２６！'), []);
+  assert.deepEqual(show(band('ＫＵＦＩ')), show(band('KUFI')));
+  assert.deepEqual(show(band('ｏｍａｒ')), show(band('OMAR')));
+  assert.deepEqual(show(band('２０２６')), show(band('2026')));
+  // the full-width space is a word gap like any other space
+  assert.deepEqual(show(band('ＡＢ　Ｃ')), show(band('AB C')));
+});

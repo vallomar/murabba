@@ -24,9 +24,13 @@ export const ZWNJ = '\u200C';
 // word processors and PDFs put in English text fall apart under NFKC.
 const LATIN_PAIRS = { 'ß': 'ss', 'ẞ': 'SS', 'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE' };
 const LATIN_LIGATURES = /[\uFB00-\uFB06]/g;
+// Full-width letters, digits and marks (ＡＢＣ１２３！), typed with a Chinese,
+// Japanese or Korean keyboard, and the full-width space, are the ordinary ones under NFKC.
+const FULL_WIDTH = /[\u3000\uFF01-\uFF5E]/g;
 export function tokenize(text) {
   const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'))
     .replace(LATIN_LIGATURES, (c) => c.normalize('NFKC'))
+    .replace(FULL_WIDTH, (c) => c.normalize('NFKC'))
     .replace(/[ßẞœŒæÆ]/g, (c) => LATIN_PAIRS[c]);
   const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
