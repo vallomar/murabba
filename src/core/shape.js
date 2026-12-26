@@ -19,8 +19,15 @@ const PRESENTATION = /[\uFB50-\uFDFF\uFE70-\uFEFF]/g;
 // inside a word (می‌خواهم), and as a non-letter it breaks the join by itself.
 const INVISIBLE = /[\u200B\u200D\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 export const ZWNJ = '\u200C';
+// Latin letters written as two: the German ß is SS in capitals (STRASSE), Œ and
+// Æ are O+E and A+E, and the typographic ligatures (ﬁ ﬂ ﬀ ﬃ ﬄ ﬅ ﬆ) that
+// word processors and PDFs put in English text fall apart under NFKC.
+const LATIN_PAIRS = { 'ß': 'ss', 'ẞ': 'SS', 'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE' };
+const LATIN_LIGATURES = /[\uFB00-\uFB06]/g;
 export function tokenize(text) {
-  const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'));
+  const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'))
+    .replace(LATIN_LIGATURES, (c) => c.normalize('NFKC'))
+    .replace(/[ßẞœŒæÆ]/g, (c) => LATIN_PAIRS[c]);
   const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
   for (let i = 0; i < chars.length; i++) {

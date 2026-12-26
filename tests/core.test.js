@@ -333,3 +333,14 @@ test('the Urdu full stop ۔ and the Arabic number separators ٫ ٬ have glyphs',
   // a number keeps its separator: three digits, one mark
   assert.equal(band('٣٫٥').w, band('3,5').w);
 });
+
+test('ß, Œ, Æ and the Latin ligatures are drawn as the letters they stand for', () => {
+  assert.deepEqual(unsupported('Straße Œuvre Æsop ﬁne ﬂow'), []);
+  assert.deepEqual(show(band('Straße')), show(band('STRASSE')));
+  assert.deepEqual(show(band('STRAẞE')), show(band('STRASSE')));
+  assert.deepEqual(show(band('Œuvre')), show(band('OEUVRE')));
+  assert.deepEqual(show(band('cœur')), show(band('COEUR')));
+  assert.deepEqual(show(band('Æsop')), show(band('AESOP')));
+  assert.deepEqual(show(band('ﬁne')), show(band('FINE')));
+  assert.deepEqual(show(band('ﬃ')), show(band('FFI')));
+});

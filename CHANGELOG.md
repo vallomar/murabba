@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `ß`, `Œ`, `Æ` and the typographic ligatures `ﬁ` `ﬂ` `ﬀ` `ﬃ` were left out, so `Straße` came out as STRAE and `Œuvre` as UVRE; they are now drawn as the letters they stand for (STRASSE, OEUVRE, FINE).
 - Several neon logos inlined in one web page now each keep their own glow: the filter was always called `glow`, so every logo after the first used the first one's blur.
 - An option given an empty value (`--out ""`, `--theme=`) now says `--out needs a value`; `--out ""` used to fail with `cannot write : ENOENT`.
 - Accented Latin letters (é, ñ, ç, ö, â...) were left out, so `Café` was drawn as CAF; they now use the glyph of their base letter.
