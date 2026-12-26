@@ -8,7 +8,7 @@ import { unsupported } from './src/core/shape.js';
 
 // `--theme=neon` is the same as `--theme neon`: split it before anything reads the options.
 // A switch such as --animate takes no value, so `--animate=yes` is an error.
-const SWITCHES = ['no-frame', 'transparent', 'animate', 'help', 'list-themes', 'list-styles', 'list-layouts', 'version'];
+const SWITCHES = ['no-frame', 'no-title', 'transparent', 'animate', 'help', 'list-themes', 'list-styles', 'list-layouts', 'version'];
 const switchValue = [];
 // -o is short for --out (the usual name for an output file).
 const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMap((a) => {
@@ -18,7 +18,7 @@ const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMa
 });
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
-const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'bg', 'color', 'out'];
+const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'bg', 'color', 'title', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
 // A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
@@ -32,7 +32,7 @@ const text = word === '-' ? readStdin() : word;
 
 const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--margin N]
-                [--bg #hex] [--color #hex] [--out|-o file.svg]
+                [--bg #hex] [--color #hex] [--title "name"|--no-title] [--out|-o file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
        echo "<word>" | murabba - [options]   (read the word from stdin)
        murabba --list-themes | --list-styles | --list-layouts
@@ -142,9 +142,14 @@ if (comp.empty) { console.error('murabba: no supported letters in', JSON.stringi
 // Characters without a glyph (punctuation, emoji...) used to vanish without a word.
 const skipped = unsupported(text);
 if (skipped.length) console.error(`murabba: left out ${skipped.map((c) => JSON.stringify(c)).join(' ')} (no glyph for ${skipped.length > 1 ? 'them' : 'it'})`);
+// The SVG's <title> (what screen readers say, and what a browser tab shows) is the
+// word itself unless --title names the logo, e.g. a brand written in Arabic
+// letters; --no-title leaves it out.
+if (args.includes('--no-title') && args.includes('--title')) fail('use --title or --no-title, not both');
+const title = args.includes('--no-title') ? false : opt('title');
 const svg = renderSVG(comp, {
   theme: palette, style, animate: args.includes('--animate'), px, margin,
-  background: !args.includes('--transparent'),
+  background: !args.includes('--transparent'), title,
 }) + '\n';
 const out = opt('out');
 // The output is always SVG; a file named logo.png would hold SVG text that image

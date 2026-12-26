@@ -275,3 +275,19 @@ test('cli refuses an --out name that is not .svg instead of writing SVG into it'
     assert.ok(readFileSync(join(dir, 'logo.SVG'), 'utf8').startsWith('<svg'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('cli --title names the SVG and --no-title leaves the name out', () => {
+  const named = run('عمر', '--title', 'Omar & Co <logo>');
+  assert.equal(named.status, 0, named.stderr);
+  assert.match(named.stdout, /<title>Omar &amp; Co &lt;logo&gt;<\/title>/);
+  assert.match(named.stdout, /role="img"/);
+  const none = run('عمر', '--no-title');
+  assert.equal(none.status, 0, none.stderr);
+  assert.ok(!none.stdout.includes('<title>'));
+  assert.ok(!none.stdout.includes('role="img"'));
+  assert.match(run('KUFI', '--title=Kufi Studio').stdout, /<title>Kufi Studio<\/title>/);
+  const both = run('عمر', '--title', 'x', '--no-title');
+  assert.equal(both.status, 1);
+  assert.match(both.stderr, /not both/);
+  assert.match(run('عمر', '--title').stderr, /--title needs a value/);
+});
