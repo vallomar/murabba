@@ -69,6 +69,10 @@ export function arabicForms(tokens) {
   });
 }
 
+// Paired marks that turn round in right-to-left text (Unicode Bidi_Mirrored).
+const MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '«': '»', '»': '«' };
+const mirror = (it) => (it.kind === 'glyph' && MIRROR[it.token] ? { ...it, token: MIRROR[it.token], m: toMatrix(latinGlyph(MIRROR[it.token])) } : it);
+
 /**
  * Build visual-order items for one text.
  * item = { kind: 'glyph', m: matrix, joinLeft: bool } | { kind: 'space' }
@@ -98,11 +102,16 @@ export function layoutItems(text) {
   // RTL paragraph: reverse, but keep Latin runs left-to-right.
   // A space between two Latin glyphs belongs to their run, so a phrase such as
   // "Hello World" inside Arabic text keeps its order instead of becoming "World Hello".
-  const isLatin = (it) => it && it.kind === 'glyph' && !it.rtl;
-  const nextGlyph = (i) => logical.slice(i + 1).find((x) => x.kind !== 'space');
+  // Only letters and digits make a left-to-right run; punctuation and brackets
+  // join one only between two of them ("Hello, World"), and otherwise go with
+  // the Arabic, as the Unicode bidi rules place them: the brackets of (عمر)
+  // used to come out facing the wrong way, as )رمع(.
+  const isLatin = (it) => it && it.kind === 'glyph' && !it.rtl && /[\p{L}\p{N}]/u.test(it.token);
+  const nextGlyph = (i) => logical.slice(i + 1).find((x) => x.kind !== 'space' && (x.rtl || /[\p{L}\p{N}]/u.test(x.token)));
   const runs = [];
   for (const [i, it] of logical.entries()) {
-    const latin = isLatin(it) || (it.kind === 'space' && runs.at(-1)?.latin && isLatin(nextGlyph(i)));
+    const neutral = it.kind === 'space' || (!it.rtl && !isLatin(it));
+    const latin = isLatin(it) || (neutral && runs.at(-1)?.latin && isLatin(nextGlyph(i)));
     const last = runs[runs.length - 1];
     if (last && last.latin === latin && latin) last.items.push(it);
     else runs.push({ latin, items: [it] });
@@ -110,7 +119,7 @@ export function layoutItems(text) {
   const visual = [];
   for (const run of runs.reverse()) {
     if (run.latin) visual.push(...run.items);
-    else visual.push(...run.items.slice().reverse());
+    else visual.push(...run.items.slice().reverse().map(mirror));
   }
   // In visual order an Arabic glyph that joins its next (logical) letter connects leftwards.
   return visual.map((it) => ({ ...it, joinLeft: it.kind === 'glyph' && it.rtl && it.joinNext }));

@@ -192,6 +192,19 @@ LATIN['—'] = T('#####');
 LATIN['―'] = LATIN['—'];
 LATIN['…'] = T('#.#.#');
 
+// Brackets and parentheses, full band height so they hold a whole word, and the
+// guillemets « » used as quotation marks in Arabic and French, at mid-height.
+// In Arabic text they are mirrored, as Unicode asks (shape.js MIRROR): the "("
+// that opens (عمر) is drawn on its right side, facing left.
+LATIN['('] = T('.#', '#.', '#.', '#.', '#.', '#.', '.#');
+LATIN[')'] = T('#.', '.#', '.#', '.#', '.#', '.#', '#.');
+LATIN['['] = T('##', '#.', '#.', '#.', '#.', '#.', '##');
+LATIN[']'] = T('##', '.#', '.#', '.#', '.#', '.#', '##');
+LATIN['{'] = T('.##', '.#.', '.#.', '##.', '.#.', '.#.', '.##');
+LATIN['}'] = T('##.', '.#.', '.#.', '.##', '.#.', '.#.', '##.');
+LATIN['«'] = T('.#.#', '#.#.', '.#.#', '....', '....');
+LATIN['»'] = T('#.#.', '.#.#', '#.#.', '....', '....');
+
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.
 for (const set of ['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹']) [...set].forEach((d, i) => { LATIN[d] = LATIN[i]; });

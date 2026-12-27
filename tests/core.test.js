@@ -372,3 +372,21 @@ test('Kurdish ڵ ڕ ێ ە and the Urdu ۃ are drawn by the rasm of their base le
   assert.deepEqual(arabicForms(tokenize('بڕب')), ['ini', 'fin', 'iso'], 'ڕ does not join the letter after it');
   assert.deepEqual(show(band('بۃ')), show(band('بة')));
 });
+
+test('brackets and guillemets have glyphs and turn round in Arabic text', () => {
+  assert.deepEqual(unsupported('(Omar) [2026] {x} «عمر»'), []);
+  const order = (t) => layoutItems(t).filter((it) => it.kind === 'glyph').map((it) => it.token);
+  const first = (t) => show(band(t)).map((row) => row.slice(0, 2));
+  // (عمر): the opening bracket is the rightmost glyph, drawn facing left, so
+  // the word reads (رمع) on the page and not )رمع(.
+  assert.deepEqual(order('(عمر)'), ['(', 'ر', 'م', 'ع', ')']);
+  assert.deepEqual(first('(عمر)'), first('('), 'the leftmost glyph looks like "("');
+  // «عمر» reads the same way round as the bracket.
+  assert.deepEqual(show(band('«عمر»')).map((r) => r.slice(0, 4)), show(band('«')).map((r) => r.slice(0, 4)));
+  // A year in brackets after an Arabic word keeps its digits and brackets in order.
+  assert.deepEqual(order('عمر (2026)'), ['(', '2', '0', '2', '6', ')', 'ر', 'م', 'ع']);
+  assert.deepEqual(first('عمر (2026)'), first('('));
+  // Latin text keeps its brackets as typed, and a comma between Latin words stays with them.
+  assert.deepEqual(order('(Omar)'), ['(', 'O', 'm', 'a', 'r', ')']);
+  assert.deepEqual(order('مرحبا Hello, World'), ['H', 'e', 'l', 'l', 'o', ',', 'W', 'o', 'r', 'l', 'd', 'ا', 'ب', 'ح', 'ر', 'م']);
+});
