@@ -404,3 +404,11 @@ test('& @ # % ٪ + = / * have glyphs that fit the band', () => {
   assert.deepEqual(show(band('خصم 50%')).map((r) => r.slice(0, band('50%').w)), show(band('50%')));
   assert.notDeepEqual(show(band('+')), show(band('-')), '+ is not a hyphen');
 });
+
+test('straight and curly quotation marks hang from the top of the band', () => {
+  assert.deepEqual(unsupported('"Kufi" “Kufi” „Kufi“ ‘Kufi’ `x`'), []);
+  for (const q of '“”„') assert.deepEqual(show(band(q)), show(band('"')), `${q} is drawn as "`);
+  for (const q of '‘`') assert.deepEqual(show(band(q)), show(band("'")), `${q} is drawn as '`);
+  assert.deepEqual(show(band('"')).slice(0, 2), ['#.#', '#.#']);
+  assert.ok(show(band('"')).slice(2).every((r) => r === '...'), 'nothing below the top two rows');
+});

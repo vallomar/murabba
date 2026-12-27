@@ -176,6 +176,12 @@ LATIN['؛'] = LATIN[';'];
 LATIN["'"] = T('#', '#', '.', '.', '.', '.', '.');
 LATIN['’'] = LATIN["'"];
 LATIN['ʼ'] = LATIN["'"];
+// Quotation marks: straight and curly double quotes ("Kufi", “Kufi”, „Kufi“)
+// hang from the top like the apostrophe; the opening single quote ‘ and the
+// backtick are drawn as an apostrophe.
+LATIN['"'] = T('#.#', '#.#', '...', '...', '...', '...', '...');
+for (const q of '“”„‟″') LATIN[q] = LATIN['"'];
+for (const q of '‘‛`′') LATIN[q] = LATIN["'"];
 
 // The Urdu full stop ۔ ends a sentence like "."; the Arabic decimal and
 // thousands separators (٫ ٬), used in numbers such as ٣٫٥ or ١٬٠٠٠, are drawn
