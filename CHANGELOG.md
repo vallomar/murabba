@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- The web page now says which characters it left out (an emoji, `©`...) under the logo, in English or Arabic, as the CLI does; they used to vanish from the logo without a word.
 - Full-width letters, digits and marks (`ＫＵＦＩ２０２６！`), which Chinese, Japanese and Korean keyboards type, were all left out; they are now drawn like the ordinary ones, and the full-width space is a word gap.
 - `ß`, `Œ`, `Æ` and the typographic ligatures `ﬁ` `ﬂ` `ﬀ` `ﬃ` were left out, so `Straße` came out as STRAE and `Œuvre` as UVRE; they are now drawn as the letters they stand for (STRASSE, OEUVRE, FINE).
 - Several neon logos inlined in one web page now each keep their own glow: the filter was always called `glow`, so every logo after the first used the first one's blur.

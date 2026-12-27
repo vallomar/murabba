@@ -1,5 +1,6 @@
 import { compose } from '../core/compose.js';
 import { renderSVG, THEMES } from '../core/render.js';
+import { unsupported } from '../core/shape.js';
 import { readState } from './hash.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,11 +14,11 @@ const I18N = {
     frame: 'إطار خارجي', animate: 'حركة', surprise: 'فاجئني', animsvg: 'SVG متحرك', copy: 'نسخ SVG',
     share: 'مشاركة الرابط', foot: 'صُنع بحب في نواكشوط · مجاني ومفتوح المصدر',
     copied: 'تم النسخ ✓', linkCopied: 'تم نسخ الرابط ✓', empty: 'اكتب كلمة بالعربية أو الإنجليزية',
-    cells: (n) => `${n} خلية`,
+    cells: (n) => `${n} خلية`, leftOut: (cs) => `لم تُرسم: ${cs}`,
   },
   en: {
     copied: 'Copied ✓', linkCopied: 'Link copied ✓', empty: 'Type a word in Arabic or English',
-    cells: (n) => `${n.toLocaleString()} cells`,
+    cells: (n) => `${n.toLocaleString()} cells`, leftOut: (cs) => `left out: ${cs}`,
   },
 };
 
@@ -48,7 +49,11 @@ const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 function render() {
   const { comp, svg } = currentSVG();
   $('canvas').innerHTML = comp.empty ? '' : svg;
-  $('hint').textContent = comp.empty ? t('empty') : t('cells')(comp.cells.length);
+  // Say which characters have no glyph (an emoji, ©...), as the CLI does,
+  // instead of letting them disappear from the logo without a word.
+  const skipped = unsupported(state.text);
+  const hint = comp.empty ? t('empty') : t('cells')(comp.cells.length);
+  $('hint').textContent = skipped.length ? `${hint} · ${t('leftOut')(skipped.join(' '))}` : hint;
   $('depthField').style.opacity = state.layout === 'square' || state.layout === 'tile' ? 1 : .35;
   $('depthOut').textContent = state.depth;
   $('kashOut').textContent = state.kashida;
