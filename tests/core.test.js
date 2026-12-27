@@ -150,8 +150,8 @@ test('unsupported lists characters that have no glyph, once each', async () => {
   const { unsupported } = await import('../src/core/index.js');
   assert.deepEqual(unsupported('عمر'), []);
   assert.deepEqual(unsupported('Kufi 2026'), []);
-  assert.deepEqual(unsupported('Hi& Hi&'), ['&']);
-  assert.deepEqual(unsupported('سلام ☃#'), ['☃', '#']);
+  assert.deepEqual(unsupported('Hi© Hi©'), ['©']);
+  assert.deepEqual(unsupported('سلام ☃©'), ['☃', '©']);
   assert.deepEqual(unsupported('A-B.'), [], '- and . have glyphs');
   assert.deepEqual(unsupported('مُحَمَّد'), [], 'harakat are dropped on purpose, not reported');
 });
@@ -389,4 +389,18 @@ test('brackets and guillemets have glyphs and turn round in Arabic text', () => 
   // Latin text keeps its brackets as typed, and a comma between Latin words stays with them.
   assert.deepEqual(order('(Omar)'), ['(', 'O', 'm', 'a', 'r', ')']);
   assert.deepEqual(order('مرحبا Hello, World'), ['H', 'e', 'l', 'l', 'o', ',', 'W', 'o', 'r', 'l', 'd', 'ا', 'ب', 'ح', 'ر', 'م']);
+});
+
+test('& @ # % ٪ + = / * have glyphs that fit the band', () => {
+  assert.deepEqual(unsupported('AT&T @vallomar #كوفي 100% ٥٠٪ 1+1=2 24/7 5*'), []);
+  for (const c of '&@#%٪+=/*') {
+    const b = band(c);
+    assert.equal(b.h, HEIGHT, `${c} is one band high`);
+    assert.ok(b.cells.flat().some(Boolean), `${c} draws something`);
+  }
+  assert.deepEqual(show(band('٪')), show(band('%')), '٪ is drawn as %');
+  // In Arabic, ٥٠٪ shows the sign on the left of the digits; 50% keeps it on the right.
+  assert.deepEqual(show(band('٥٠٪')), show(band('%50')));
+  assert.deepEqual(show(band('خصم 50%')).map((r) => r.slice(0, band('50%').w)), show(band('50%')));
+  assert.notDeepEqual(show(band('+')), show(band('-')), '+ is not a hyphen');
 });

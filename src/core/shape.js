@@ -111,7 +111,9 @@ export function layoutItems(text) {
   const runs = [];
   for (const [i, it] of logical.entries()) {
     const neutral = it.kind === 'space' || (!it.rtl && !isLatin(it));
-    const latin = isLatin(it) || (neutral && runs.at(-1)?.latin && isLatin(nextGlyph(i)));
+    // A % after European digits stays with them (50% in an Arabic sentence);
+    // the Arabic ٪ after ٥٠ goes to their left, as Arabic text shows it.
+    const latin = isLatin(it) || (neutral && runs.at(-1)?.latin && (isLatin(nextGlyph(i)) || (it.token === '%' && /[0-9]/.test(logical[i - 1]?.token))));
     const last = runs[runs.length - 1];
     if (last && last.latin === latin && latin) last.items.push(it);
     else runs.push({ latin, items: [it] });

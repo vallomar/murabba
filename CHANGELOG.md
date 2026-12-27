@@ -32,6 +32,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- Glyphs for `&` `@` `#` `%` `٪` `+` `=` `/` `*`, so brand names, handles and slogans such as `AT&T`, `@vallomar`, `#كوفي`, `100%`, `1+1=2` or `24/7` are drawn whole. In Arabic text `٥٠٪` puts the sign on the left of the digits, as Arabic text shows it, while `50%` keeps it on the right.
 - Brackets `(` `)` `[` `]` `{` `}` and the guillemets `«` `»`. In Arabic text they turn round as Unicode asks, so `(عمر)` and `«عمر»` enclose the word and `عمر (2026)` keeps the year in its brackets. Punctuation between Arabic and Latin words now sits where the bidi rules put it; a comma between two Latin words stays with them.
 - `--title "name"` and `--no-title` CLI options: set the SVG's accessible name (what screen readers say, and what a browser tab shows), for instance a brand name instead of the Arabic word, or leave it out.
 - Kurdish (Sorani) letters `ڵ` `ڕ` `ێ` `ە` and the Urdu `ۃ`, drawn with the shape of their base letter (ل ر ي ه ة) and joining the right way, so `کوردە` or `گوڵ` is no longer cut short.
