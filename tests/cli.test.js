@@ -51,6 +51,19 @@ test('cli finds the word before or after switches', () => {
   }
 });
 
+test('cli joins words typed without quotes into one text', () => {
+  const quoted = run('Hello World', '--theme', 'ink');
+  const split = run('Hello', '--theme', 'ink', 'World');
+  assert.equal(split.status, 0, split.stderr);
+  assert.equal(split.stdout, quoted.stdout);
+  assert.match(split.stdout, /<title>Hello World<\/title>/);
+  assert.equal(run('عمر', 'علي').stdout, run('عمر علي').stdout);
+  // "-" reads the word from stdin, so another word next to it is a mistake.
+  const both = spawnSync(process.execPath, [cli, '-', 'KUFI'], { encoding: 'utf8', input: 'عمر' });
+  assert.equal(both.status, 1);
+  assert.match(both.stderr, /give no other word/);
+});
+
 test('cli --transparent leaves out the background', () => {
   const solid = run('KUFI', '--theme', 'ink');
   const clear = run('KUFI', '--theme', 'ink', '--transparent');

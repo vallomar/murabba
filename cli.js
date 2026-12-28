@@ -20,7 +20,11 @@ const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMa
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'bg', 'color', 'title', 'out'];
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
-const word = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
+// Words typed without quotes (`murabba Hello World`) arrive as separate
+// arguments; they are joined with a space, as the shell split them, instead of
+// drawing only the first one.
+const positional = args.filter((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes((args[i - 1] || '').slice(2)));
+const word = positional.length ? positional.join(' ') : undefined;
 // A lone "-" reads the word from stdin, e.g. `echo عمر | murabba - > omar.svg`.
 // With nothing piped in, stdin is the terminal and reading it would wait
 // forever without a word, so stop and say how to pipe the word in.
@@ -80,6 +84,7 @@ const closest = (value, allowed) => {
   const [best] = allowed.map((a) => [a, distance(v, a)]).sort((x, y) => x[1] - y[1]);
   return best && best[1] <= Math.max(1, Math.floor(best[0].length / 3)) ? best[0] : null;
 };
+if (positional.length > 1 && positional.includes('-')) fail('"-" reads the word from stdin, so give no other word with it');
 if (switchValue.length) fail(`--${switchValue[0]} takes no value (see murabba --help)`);
 // A short option other than -h, -v and the stdin "-" used to be taken as the word.
 args.forEach((a, i) => {
