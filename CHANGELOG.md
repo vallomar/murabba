@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `--out` into a folder that does not exist, or naming a folder, failed with a bare `ENOENT` or `EISDIR`; it now says the folder does not exist, or asks for a file name such as `out/logo.svg`.
 - `murabba عمر | head -c 200`, or any reader that stops early, crashed the CLI with an `EPIPE` stack trace; it now exits quietly.
 - Several words typed without quotes (`murabba Hello World`) drew only the first one; they are now joined with a space, as if quoted. `-` next to another word now stops with a message, since `-` reads the word from stdin.
 - The web page now says which characters it left out (an emoji, `©`...) under the logo, in English or Arabic, as the CLI does; they used to vanish from the logo without a word.

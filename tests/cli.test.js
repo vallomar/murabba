@@ -295,6 +295,18 @@ test('cli refuses an --out name that is not .svg instead of writing SVG into it'
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test('cli --out says in words why it cannot write', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'murabba-'));
+  try {
+    const missing = run('KUFI', '--out', join(dir, 'nope', 'logo.svg'));
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /the folder ".*nope" does not exist/);
+    const folder = run('KUFI', '--out', dir);
+    assert.equal(folder.status, 1);
+    assert.match(folder.stderr, /it is a folder; give a file name such as .*logo\.svg/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test('cli --title names the SVG and --no-title leaves the name out', () => {
   const named = run('عمر', '--title', 'Omar & Co <logo>');
   assert.equal(named.status, 0, named.stderr);

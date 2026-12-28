@@ -2,6 +2,7 @@
 // murabba CLI — render square Kufic SVGs from the terminal.
 //   node cli.js "عمر" --layout square --theme lapis --style solid --depth 3 > omar.svg
 import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { compose } from './src/core/compose.js';
 import { renderSVG, THEMES, STYLES } from './src/core/render.js';
 import { unsupported } from './src/core/shape.js';
@@ -168,6 +169,14 @@ if (ext && ext.toLowerCase() !== 'svg') {
 process.stdout.on('error', (e) => { if (e.code === 'EPIPE') process.exit(0); throw e; });
 if (!args.includes('--out')) process.stdout.write(svg);
 else {
-  try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${e.code || e.message}`); }
+  // Say in words what the usual failures mean; a bare ENOENT or EISDIR tells
+  // the reader little.
+  const REASONS = {
+    ENOENT: () => `the folder ${JSON.stringify(dirname(out))} does not exist`,
+    EISDIR: () => `it is a folder; give a file name such as ${join(out, 'logo.svg')}`,
+    EACCES: () => 'permission denied',
+    EROFS: () => 'the disk is read-only',
+  };
+  try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${REASONS[e.code] ? REASONS[e.code]() : e.code || e.message}`); }
   console.error(`murabba: wrote ${out}`);
 }
