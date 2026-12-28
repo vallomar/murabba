@@ -64,6 +64,12 @@ test('cli joins words typed without quotes into one text', () => {
   assert.match(both.stderr, /give no other word/);
 });
 
+test('cli exits quietly when the reader closes the pipe early', () => {
+  // `true` exits without reading, so the CLI writes into a closed pipe.
+  const r = spawnSync('sh', ['-c', `"${process.execPath}" "${cli}" "Hello World" --depth 5 | true`], { encoding: 'utf8' });
+  assert.ok(!/EPIPE|Unhandled/.test(r.stderr), r.stderr);
+});
+
 test('cli --transparent leaves out the background', () => {
   const solid = run('KUFI', '--theme', 'ink');
   const clear = run('KUFI', '--theme', 'ink', '--transparent');

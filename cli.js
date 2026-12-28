@@ -163,6 +163,9 @@ const ext = (/\.([a-z0-9]+)$/i.exec(out || '') || [])[1];
 if (ext && ext.toLowerCase() !== 'svg') {
   fail(`--out ${out}: murabba writes SVG only, so use a .svg name (open the SVG in a browser to save a ${ext.toUpperCase()})`);
 }
+// A reader that stops early (`murabba عمر | head -c 200`) closes the pipe; that
+// is not an error, so exit quietly instead of printing an EPIPE stack trace.
+process.stdout.on('error', (e) => { if (e.code === 'EPIPE') process.exit(0); throw e; });
 if (!args.includes('--out')) process.stdout.write(svg);
 else {
   try { writeFileSync(out, svg); } catch (e) { fail(`cannot write ${out}: ${e.code || e.message}`); }
