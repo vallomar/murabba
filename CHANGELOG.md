@@ -33,6 +33,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- The degree sign `°` (`35°`, `45°N`), drawn at the top of the band. The numero sign `№` and the one-character `℃` and `℉` are drawn as `No`, `°C` and `°F`; all three used to be left out.
 - Angle brackets `<` `>` and the single guillemets `‹` `›`, mirrored in Arabic text like the other brackets, so `<عمر>` and `‹Kufi›` keep both marks.
 - Quotation marks: `"` and the curly `“` `”` `„` hang from the top of the band like the apostrophe, and `‘` and the backtick are drawn as one, so a quoted name such as `“Kufi”` keeps its quotes.
 - Glyphs for `&` `@` `#` `%` `٪` `+` `=` `/` `*`, so brand names, handles and slogans such as `AT&T`, `@vallomar`, `#كوفي`, `100%`, `1+1=2` or `24/7` are drawn whole. In Arabic text `٥٠٪` puts the sign on the left of the digits, as Arabic text shows it, while `50%` keeps it on the right.

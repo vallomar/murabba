@@ -228,6 +228,8 @@ LATIN['+'] = T('.#.', '###', '.#.', '...', '...');
 LATIN['='] = T('###', '...', '###', '...', '...');
 LATIN['/'] = T('..#', '..#', '.#.', '.#.', '.#.', '#..', '#..');
 LATIN['*'] = T('#.#', '.#.', '#.#', '...', '...', '...', '...');
+// The degree sign hangs from the top of the band, as in 35° or 45°N.
+LATIN['°'] = T('###', '#.#', '###', '...', '...', '...', '...');
 
 // Eastern Arabic digits (٠–٩) and the Persian/Urdu ones (۰–۹, U+06F0) reuse the
 // Latin digit shapes, so a year written either way comes out the same.

@@ -404,6 +404,16 @@ test('angle brackets and single guillemets have glyphs and turn round in Arabic 
   for (const c of '<>‹›') assert.equal(band(c).h, HEIGHT, `${c} is one band high`);
 });
 
+test('the degree sign has a glyph, and № ℃ ℉ are drawn as No, °C and °F', () => {
+  assert.deepEqual(unsupported('35° 45°N № 7 ℃ ℉'), []);
+  assert.deepEqual(show(band('№7')), show(band('No7')));
+  assert.deepEqual(show(band('40℃')), show(band('40°C')));
+  assert.deepEqual(show(band('℉')), show(band('°F')));
+  // ° sits at the top of the band, like an apostrophe.
+  assert.ok(show(band('°'))[0].includes('#'));
+  assert.ok(!show(band('°'))[HEIGHT - 1].includes('#'));
+});
+
 test('& @ # % ٪ + = / * have glyphs that fit the band', () => {
   assert.deepEqual(unsupported('AT&T @vallomar #كوفي 100% ٥٠٪ 1+1=2 24/7 5*'), []);
   for (const c of '&@#%٪+=/*') {

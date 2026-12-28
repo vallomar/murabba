@@ -27,10 +27,14 @@ const LATIN_LIGATURES = /[\uFB00-\uFB06]/g;
 // Full-width letters, digits and marks (ＡＢＣ１２３！), typed with a Chinese,
 // Japanese or Korean keyboard, and the full-width space, are the ordinary ones under NFKC.
 const FULL_WIDTH = /[\u3000\uFF01-\uFF5E]/g;
+// Letterlike symbols that stand for letters: the numero sign № is "No", and the
+// one-character ℃ and ℉ are °C and °F under NFKC.
+const LETTERLIKE = /[\u2103\u2109\u2116]/g;
 export function tokenize(text) {
   const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'))
     .replace(LATIN_LIGATURES, (c) => c.normalize('NFKC'))
     .replace(FULL_WIDTH, (c) => c.normalize('NFKC'))
+    .replace(LETTERLIKE, (c) => c.normalize('NFKC'))
     .replace(/[ßẞœŒæÆ]/g, (c) => LATIN_PAIRS[c]);
   const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
