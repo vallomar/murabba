@@ -391,6 +391,19 @@ test('brackets and guillemets have glyphs and turn round in Arabic text', () => 
   assert.deepEqual(order('مرحبا Hello, World'), ['H', 'e', 'l', 'l', 'o', ',', 'W', 'o', 'r', 'l', 'd', 'ا', 'ب', 'ح', 'ر', 'م']);
 });
 
+test('angle brackets and single guillemets have glyphs and turn round in Arabic text', () => {
+  assert.deepEqual(unsupported('<Omar> ‹kufi› <عمر> ‹عمر›'), []);
+  const order = (t) => layoutItems(t).filter((it) => it.kind === 'glyph').map((it) => it.token);
+  assert.deepEqual(order('<عمر>'), ['<', 'ر', 'م', 'ع', '>']);
+  assert.deepEqual(order('‹عمر›'), ['‹', 'ر', 'م', 'ع', '›']);
+  assert.deepEqual(order('<Omar>'), ['<', 'O', 'm', 'a', 'r', '>']);
+  // The leftmost glyph of <عمر> is drawn as "<", opening towards the word.
+  const first = (t, n) => show(band(t)).map((row) => row.slice(0, n));
+  assert.deepEqual(first('<عمر>', 3), first('<', 3));
+  assert.deepEqual(first('‹عمر›', 2), first('‹', 2));
+  for (const c of '<>‹›') assert.equal(band(c).h, HEIGHT, `${c} is one band high`);
+});
+
 test('& @ # % ٪ + = / * have glyphs that fit the band', () => {
   assert.deepEqual(unsupported('AT&T @vallomar #كوفي 100% ٥٠٪ 1+1=2 24/7 5*'), []);
   for (const c of '&@#%٪+=/*') {

@@ -210,6 +210,12 @@ LATIN['{'] = T('.##', '.#.', '.#.', '##.', '.#.', '.#.', '.##');
 LATIN['}'] = T('##.', '.#.', '.#.', '.##', '.#.', '.#.', '##.');
 LATIN['«'] = T('.#.#', '#.#.', '.#.#', '....', '....');
 LATIN['»'] = T('#.#.', '.#.#', '#.#.', '....', '....');
+// Angle brackets and the single guillemets ‹ › (French and Swiss quotes), also
+// mirrored in Arabic text: <عمر> and ‹عمر› enclose the word as typed.
+LATIN['<'] = T('..#', '.#.', '#..', '.#.', '..#', '...');
+LATIN['>'] = T('#..', '.#.', '..#', '.#.', '#..', '...');
+LATIN['‹'] = T('.#', '#.', '.#', '..', '..');
+LATIN['›'] = T('#.', '.#', '#.', '..', '..');
 
 // Signs that brand names, handles and slogans use: AT&T, @vallomar, #كوفي,
 // 100%, 1+1=2, 24/7. The percent sign ٪ of Arabic text is drawn as %.

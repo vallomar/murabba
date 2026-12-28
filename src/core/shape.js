@@ -70,7 +70,7 @@ export function arabicForms(tokens) {
 }
 
 // Paired marks that turn round in right-to-left text (Unicode Bidi_Mirrored).
-const MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '«': '»', '»': '«' };
+const MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '«': '»', '»': '«', '<': '>', '>': '<', '‹': '›', '›': '‹' };
 const mirror = (it) => (it.kind === 'glyph' && MIRROR[it.token] ? { ...it, token: MIRROR[it.token], m: toMatrix(latinGlyph(MIRROR[it.token])) } : it);
 
 /**
