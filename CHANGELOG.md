@@ -37,6 +37,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- The middle dot `·` and the bullet `•`, on the middle row, so a line such as `Omar · 2026` or `Kufi • Logo` keeps its separator; both used to be left out.
 - The multiplication and division signs `×` and `÷`, on the same middle line as `+` and `=`, so `3×3` or `10÷2` is drawn whole.
 - The Spanish opening marks `¡` and `¿`, drawn as `!` and `?` turned upside down, so `¡Hola!` and `¿Qué?` keep both marks.
 - The currency signs `$` `€` `£` `¥`, so a price or a name such as `$5`, `10€` or `£20` is drawn whole; they used to be left out.

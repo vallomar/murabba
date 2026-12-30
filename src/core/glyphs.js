@@ -202,6 +202,12 @@ LATIN['—'] = T('#####');
 LATIN['―'] = LATIN['—'];
 LATIN['…'] = T('#.#.#');
 
+// The middle dot · and the bullet • separate words on one line (Omar · 2026,
+// Kufi • Logo) and join Catalan l·l; both sit on the middle row, not the baseline.
+LATIN['·'] = T('#', '.', '.', '.');
+LATIN['•'] = T('##', '##', '..', '..', '..');
+LATIN['∙'] = LATIN['·'];
+
 // Brackets and parentheses, full band height so they hold a whole word, and the
 // guillemets « » used as quotation marks in Arabic and French, at mid-height.
 // In Arabic text they are mirrored, as Unicode asks (shape.js MIRROR): the "("

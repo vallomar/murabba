@@ -463,3 +463,13 @@ test('× and ÷ sit on the middle line, like + and =', () => {
   assert.equal(middle('÷'), middle('+'));
   assert.notDeepEqual(show(band('×')), show(band('X')), '× is not the letter X');
 });
+
+test('the middle dot and the bullet sit above the baseline, unlike a full stop', () => {
+  assert.deepEqual(unsupported('Omar · 2026 • Kufi col·lecció'), []);
+  for (const c of '·•') {
+    assert.equal(band(c).h, HEIGHT, `${c} is one band high`);
+    assert.ok(!show(band(c))[HEIGHT - 1].includes('#'), `${c} does not sit on the baseline`);
+  }
+  assert.ok(show(band('.'))[HEIGHT - 1].includes('#'), 'a full stop does');
+  assert.equal(band('•').w, 2, 'the bullet is bigger than the dot');
+});
