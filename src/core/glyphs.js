@@ -231,6 +231,10 @@ LATIN['٪'] = LATIN['%'];
 LATIN['+'] = T('.#.', '###', '.#.', '...', '...');
 LATIN['='] = T('###', '...', '###', '...', '...');
 LATIN['/'] = T('..#', '..#', '.#.', '.#.', '.#.', '#..', '#..');
+// The multiplication and division signs sit on the same middle line as + and =,
+// as in 3×3 or 10÷2; × is a small cross and ÷ a bar with a dot above and below.
+LATIN['×'] = T('#.#', '.#.', '#.#', '...', '...');
+LATIN['÷'] = T('.#.', '...', '###', '...', '.#.', '...');
 LATIN['*'] = T('#.#', '.#.', '#.#', '...', '...', '...', '...');
 // Currency signs, for prices and names such as $5, 10€, £20 or ¥100: each is
 // its letter (S, C, L, Y) crossed by one or two bars, a cell apart.

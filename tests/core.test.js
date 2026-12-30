@@ -451,3 +451,15 @@ test('the Spanish marks ¡ and ¿ are ! and ? turned upside down', () => {
   assert.deepEqual(show(band('¡')), flip(show(band('!'))));
   assert.deepEqual(show(band('¿')), flip(show(band('?'))));
 });
+
+test('× and ÷ sit on the middle line, like + and =', () => {
+  assert.deepEqual(unsupported('3×3 10÷2'), []);
+  const middle = (c) => show(band(c)).findIndex((r) => r.replace(/\./g, '').length === r.length);
+  for (const c of '×÷') {
+    assert.equal(band(c).h, HEIGHT, `${c} is one band high`);
+    assert.ok(!show(band(c))[HEIGHT - 1].includes('#'), `${c} does not sit on the baseline`);
+  }
+  // The bar of ÷ is on the same row as the bar of +.
+  assert.equal(middle('÷'), middle('+'));
+  assert.notDeepEqual(show(band('×')), show(band('X')), '× is not the letter X');
+});
