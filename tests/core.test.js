@@ -435,3 +435,12 @@ test('straight and curly quotation marks hang from the top of the band', () => {
   assert.deepEqual(show(band('"')).slice(0, 2), ['#.#', '#.#']);
   assert.ok(show(band('"')).slice(2).every((r) => r === '...'), 'nothing below the top two rows');
 });
+
+test('the currency signs $ € £ ¥ have glyphs of their own', () => {
+  assert.deepEqual(unsupported('$5 10€ £20 ¥100'), []);
+  const shapes = [...'$€£¥'].map((c) => show(band(c)).join('/'));
+  assert.equal(new Set(shapes).size, 4, 'each sign looks different');
+  for (const c of '$€£¥') assert.equal(band(c).h, HEIGHT, `${c} is one band high`);
+  assert.notDeepEqual(show(band('$')), show(band('S')), '$ is not an S');
+  assert.notDeepEqual(show(band('€')), show(band('E')), '€ is not an E');
+});
