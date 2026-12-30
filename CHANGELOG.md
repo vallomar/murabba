@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- An option given twice (`--theme neon --theme mono`, as when a shell alias sets one and you type another) used its first value; it now takes the last one, as most commands do.
 - `--out` into a folder that does not exist, or naming a folder, failed with a bare `ENOENT` or `EISDIR`; it now says the folder does not exist, or asks for a file name such as `out/logo.svg`.
 - `murabba عمر | head -c 200`, or any reader that stops early, crashed the CLI with an `EPIPE` stack trace; it now exits quietly.
 - Several words typed without quotes (`murabba Hello World`) drew only the first one; they are now joined with a space, as if quoted. `-` next to another word now stops with a message, since `-` reads the word from stdin.

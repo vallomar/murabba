@@ -20,7 +20,9 @@ const args = process.argv.slice(2).map((a) => (a === '-o' ? '--out' : a)).flatMa
 // Options that take a value; every other --flag is a plain switch, so the word
 // may come before or after any of them (e.g. `murabba --animate "عمر"`).
 const VALUE_OPTS = ['layout', 'theme', 'style', 'depth', 'kashida', 'px', 'margin', 'bg', 'color', 'title', 'out'];
-const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
+// An option given twice (`--theme neon ... --theme lapis`, e.g. a shell alias
+// plus a choice typed after it) takes its last value, as most commands do.
+const opt = (name, def) => { const i = args.lastIndexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 // Words typed without quotes (`murabba Hello World`) arrive as separate
 // arguments; they are joined with a space, as the shell split them, instead of
 // drawing only the first one.

@@ -322,3 +322,11 @@ test('cli --title names the SVG and --no-title leaves the name out', () => {
   assert.match(both.stderr, /not both/);
   assert.match(run('عمر', '--title').stderr, /--title needs a value/);
 });
+
+test('an option given twice takes its last value', () => {
+  const r = run('عمر', '--theme', 'neon', '--theme', 'mono', '--px', '256', '--px=512');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /width="512"/);
+  assert.match(r.stdout, /#000000/);
+  assert.doesNotMatch(r.stdout, /#ff3cac/i, 'the first --theme (neon) is not used');
+});
