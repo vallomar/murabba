@@ -37,6 +37,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- The Spanish opening marks `¡` and `¿`, drawn as `!` and `?` turned upside down, so `¡Hola!` and `¿Qué?` keep both marks.
 - The currency signs `$` `€` `£` `¥`, so a price or a name such as `$5`, `10€` or `£20` is drawn whole; they used to be left out.
 - The degree sign `°` (`35°`, `45°N`), drawn at the top of the band. The numero sign `№` and the one-character `℃` and `℉` are drawn as `No`, `°C` and `°F`; all three used to be left out.
 - Angle brackets `<` `>` and the single guillemets `‹` `›`, mirrored in Arabic text like the other brackets, so `<عمر>` and `‹Kufi›` keep both marks.

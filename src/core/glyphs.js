@@ -165,6 +165,10 @@ export const LATIN = {
   '؟': T('#####', '#....', '#....', '###..', '..#..', '.....', '..#..'),
 };
 
+// The Spanish opening marks ¡ and ¿ (¡Hola!, ¿Qué?) are ! and ? turned upside down.
+LATIN['¡'] = [...LATIN['!']].reverse();
+LATIN['¿'] = [...LATIN['?']].reverse().map((row) => [...row].reverse().join(''));
+
 // The Arabic comma and semicolon (، ؛) use the same shapes as , and ;
 // at this size, one cell wide, there is no way to turn them round.
 LATIN['،'] = LATIN[','];

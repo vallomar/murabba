@@ -444,3 +444,10 @@ test('the currency signs $ € £ ¥ have glyphs of their own', () => {
   assert.notDeepEqual(show(band('$')), show(band('S')), '$ is not an S');
   assert.notDeepEqual(show(band('€')), show(band('E')), '€ is not an E');
 });
+
+test('the Spanish marks ¡ and ¿ are ! and ? turned upside down', () => {
+  assert.deepEqual(unsupported('¡Hola! ¿Qué?'), []);
+  const flip = (rows) => [...rows].reverse().map((r) => [...r].reverse().join(''));
+  assert.deepEqual(show(band('¡')), flip(show(band('!'))));
+  assert.deepEqual(show(band('¿')), flip(show(band('?'))));
+});
