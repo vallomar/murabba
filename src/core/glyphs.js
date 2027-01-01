@@ -256,6 +256,9 @@ LATIN['٪'] = LATIN['%'];
 LATIN['+'] = T('.#.', '###', '.#.', '...', '...');
 LATIN['='] = T('###', '...', '###', '...', '...');
 LATIN['/'] = T('..#', '..#', '.#.', '.#.', '.#.', '#..', '#..');
+// The fraction slash ⁄, which ½ ¼ ¾ become under NFKC, and the division slash ∕.
+LATIN['⁄'] = LATIN['/'];
+LATIN['∕'] = LATIN['/'];
 // The multiplication and division signs sit on the same middle line as + and =,
 // as in 3×3 or 10÷2; × is a small cross and ÷ a bar with a dot above and below.
 LATIN['×'] = T('#.#', '.#.', '#.#', '...', '...');

@@ -510,3 +510,11 @@ test('Pashto and Sindhi letters are drawn with the rasm of their base letter', (
   assert.deepEqual(arabicForms([...'بډب']), ['ini', 'fin', 'iso']);
   assert.deepEqual(arabicForms([...'بړب']), ['ini', 'fin', 'iso']);
 });
+
+test('superscript and subscript digits and fractions are drawn as ordinary digits', () => {
+  assert.deepEqual(unsupported('m² km³ H₂O CO₂ ¹⁰⁰ ½ ¼ ¾ ⅓ ⅛'), []);
+  assert.deepEqual(show(band('H₂O')), show(band('H2O')));
+  assert.deepEqual(show(band('m²')), show(band('m2')));
+  assert.deepEqual(show(band('½')), show(band('1/2')));
+  assert.deepEqual(tokenize('CO₂'), ['C', 'O', '2']);
+});

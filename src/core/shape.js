@@ -30,11 +30,17 @@ const FULL_WIDTH = /[\u3000\uFF01-\uFF5E]/g;
 // Letterlike symbols that stand for letters: the numero sign № is "No", and the
 // one-character ℃ and ℉ are °C and °F under NFKC.
 const LETTERLIKE = /[\u2103\u2109\u2116]/g;
+// Superscript and subscript digits (m², km³, H₂O, CO₂) are the ordinary digits
+// under NFKC, and the fraction characters (½ ¼ ¾ ⅓ ⅛) are digits around the
+// fraction slash ⁄, which glyphs.js draws as /. At one band high there is no
+// room for small raised digits, so m² comes out as M2 and ½ as 1/2.
+const DIGIT_FORMS = /[\u00B2\u00B3\u00B9\u00BC-\u00BE\u2070\u2074-\u2079\u2080-\u2089\u2150-\u215F\u2189]/g;
 export function tokenize(text) {
   const plain = text.replace(PRESENTATION, (c) => c.normalize('NFKC'))
     .replace(LATIN_LIGATURES, (c) => c.normalize('NFKC'))
     .replace(FULL_WIDTH, (c) => c.normalize('NFKC'))
     .replace(LETTERLIKE, (c) => c.normalize('NFKC'))
+    .replace(DIGIT_FORMS, (c) => c.normalize('NFKC'))
     .replace(/[ßẞœŒæÆ]/g, (c) => LATIN_PAIRS[c]);
   const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
