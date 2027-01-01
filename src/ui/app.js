@@ -49,7 +49,7 @@ const t = (k) => (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
 function render() {
   const { comp, svg } = currentSVG();
   $('canvas').innerHTML = comp.empty ? '' : svg;
-  // Say which characters have no glyph (an emoji, ©...), as the CLI does,
+  // Say which characters have no glyph (an emoji, ♥...), as the CLI does,
   // instead of letting them disappear from the logo without a word.
   const skipped = unsupported(state.text);
   const hint = comp.empty ? t('empty') : t('cells')(comp.cells.length);

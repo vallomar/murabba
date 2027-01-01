@@ -150,8 +150,8 @@ test('unsupported lists characters that have no glyph, once each', async () => {
   const { unsupported } = await import('../src/core/index.js');
   assert.deepEqual(unsupported('عمر'), []);
   assert.deepEqual(unsupported('Kufi 2026'), []);
-  assert.deepEqual(unsupported('Hi© Hi©'), ['©']);
-  assert.deepEqual(unsupported('سلام ☃©'), ['☃', '©']);
+  assert.deepEqual(unsupported('Hi♥ Hi♥'), ['♥']);
+  assert.deepEqual(unsupported('سلام ☃♥'), ['☃', '♥']);
   assert.deepEqual(unsupported('A-B.'), [], '- and . have glyphs');
   assert.deepEqual(unsupported('مُحَمَّد'), [], 'harakat are dropped on purpose, not reported');
 });
@@ -483,4 +483,11 @@ test('every printable ASCII character has a glyph', () => {
   assert.notDeepEqual(show(band('_')), show(band('-')));
   assert.ok(show(band('_'))[HEIGHT - 1].includes('#'), '_ sits on the baseline');
   assert.ok(!show(band('^'))[HEIGHT - 1].includes('#'), '^ hangs from the top');
+});
+
+test('the brand marks © ® ™ are drawn', () => {
+  assert.deepEqual(unsupported('Kufi© Murabba® Logo™'), []);
+  for (const c of '©®') assert.equal(band(c).h, HEIGHT, `${c} is full band height`);
+  assert.notDeepEqual(show(band('©')), show(band('®')));
+  assert.ok(!show(band('™'))[HEIGHT - 1].includes('#'), '™ hangs from the top');
 });
