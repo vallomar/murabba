@@ -135,7 +135,7 @@ a laser cutter, Minecraft blocks or an LED matrix.
 
 ## Roadmap
 
-- [x] Persian and Urdu letters (پ چ ژ گ ی ٹ ڈ ڑ ں ہ ے)
+- [x] Persian and Urdu letters (پ چ ژ گ ی ٹ ڈ ڑ ں ہ ے ۓ ۂ)
 - [x] Kurdish, Uyghur and Maghrebi letters (ڵ ڕ ێ ە ۆ ۇ ڭ ݣ ڨ ڢ)
 - [x] Punctuation, brackets and symbols, mirrored in Arabic text
 - [ ] Optional dots (*i'jam*)

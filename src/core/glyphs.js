@@ -86,6 +86,11 @@ export const ARABIC = {
   'ہ': { ini: S.hehIni, med: S.hehMed, fin: S.hehIso, iso: S.hehIso }, // heh goal
   'ۀ': all(S.hehIso),
   'ے': all(S.yaIso), // Urdu yeh barree: only ever final or isolated
+  // The Urdu letters with a hamza above, ۓ (as in سوۓ or جاۓ) and ۂ (the izafat
+  // of خانۂ کعبہ): NFC turns ے or ہ typed with a separate hamza into these, so
+  // they drew nothing. Without the mark they are ے and ہ.
+  'ۓ': all(S.yaIso),
+  'ۂ': { ini: S.hehIni, med: S.hehMed, fin: S.hehIso, iso: S.hehIso },
 
   // Maghrebi letters, as written in Morocco, Algeria, Tunisia and Mauritania
   // (Hassaniya): the "g" letters ڭ and ݣ share the rasm of kaf, ڨ and the
@@ -114,7 +119,7 @@ export const ARABIC = {
 };
 
 // Letters that never connect to the following letter.
-export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۆۇۈۋۉۍڕەۃ', 'لا']);
+export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۓۆۇۈۋۉۍڕەۃ', 'لا']);
 export const NON_JOINING = new Set(['ء']);
 
 // ---------------------------------------------------------------- Latin & digits

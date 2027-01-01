@@ -491,3 +491,13 @@ test('the brand marks © ® ™ are drawn', () => {
   assert.notDeepEqual(show(band('©')), show(band('®')));
   assert.ok(!show(band('™'))[HEIGHT - 1].includes('#'), '™ hangs from the top');
 });
+
+test('the Urdu letters with a hamza above, ۓ and ۂ, are ے and ہ', () => {
+  // Typed as ے or ہ followed by a separate hamza mark, NFC makes one letter.
+  assert.deepEqual(unsupported('سوۓ خانۂ کعبہ'), []);
+  assert.deepEqual(unsupported('سوے\u0654 خانہ\u0654'), []);
+  assert.deepEqual(show(band('سوۓ')), show(band('سوے')));
+  assert.deepEqual(show(band('خانۂ')), show(band('خانہ')));
+  // ۓ never joins the letter after it, like ے.
+  assert.deepEqual(arabicForms([...'بۓب']), ['ini', 'fin', 'iso']);
+});
