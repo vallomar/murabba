@@ -473,3 +473,14 @@ test('the middle dot and the bullet sit above the baseline, unlike a full stop',
   assert.ok(show(band('.'))[HEIGHT - 1].includes('#'), 'a full stop does');
   assert.equal(band('•').w, 2, 'the bullet is bigger than the dot');
 });
+
+test('every printable ASCII character has a glyph', () => {
+  const ascii = Array.from({ length: 0x7e - 0x21 + 1 }, (_, i) => String.fromCharCode(0x21 + i)).join('');
+  assert.deepEqual(unsupported(ascii), []);
+  assert.deepEqual(unsupported('@omar_dev C:\\kufi a|b 2^8 ~5'), []);
+  // \ is / turned round, and _ is not the hyphen.
+  assert.deepEqual(show(band('\\')), show(band('/')).map((r) => [...r].reverse().join('')));
+  assert.notDeepEqual(show(band('_')), show(band('-')));
+  assert.ok(show(band('_'))[HEIGHT - 1].includes('#'), '_ sits on the baseline');
+  assert.ok(!show(band('^'))[HEIGHT - 1].includes('#'), '^ hangs from the top');
+});

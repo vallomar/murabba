@@ -242,6 +242,16 @@ LATIN['/'] = T('..#', '..#', '.#.', '.#.', '.#.', '#..', '#..');
 LATIN['×'] = T('#.#', '.#.', '#.#', '...', '...');
 LATIN['÷'] = T('.#.', '...', '###', '...', '.#.', '...');
 LATIN['*'] = T('#.#', '.#.', '#.#', '...', '...', '...', '...');
+// The last printable ASCII marks, so any text typed on a keyboard is drawn whole:
+// the underscore of handles and file names (@omar_dev) is a four-cell bar on the
+// baseline, a cell longer than the hyphen; the backslash is / turned round; the
+// vertical bar is a full-height stroke; ^ hangs from the top and ~ is a small
+// wave on the middle line.
+LATIN['_'] = T('####');
+LATIN['\\'] = LATIN['/'].map((row) => [...row].reverse().join(''));
+LATIN['|'] = T('#', '#', '#', '#', '#', '#', '#');
+LATIN['^'] = T('.#.', '#.#', '...', '...', '...', '...', '...');
+LATIN['~'] = T('##.#', '#.##', '....', '....');
 // Currency signs, for prices and names such as $5, 10€, £20 or ¥100: each is
 // its letter (S, C, L, Y) crossed by one or two bars, a cell apart.
 LATIN['$'] = T('..#..', '#####', '#.#..', '#####', '..#.#', '#####', '..#..');
