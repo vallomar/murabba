@@ -501,3 +501,12 @@ test('the Urdu letters with a hamza above, ۓ and ۂ, are ے and ہ', () => {
   // ۓ never joins the letter after it, like ے.
   assert.deepEqual(arabicForms([...'بۓب']), ['ini', 'fin', 'iso']);
 });
+
+test('Pashto and Sindhi letters are drawn with the rasm of their base letter', () => {
+  assert.deepEqual(unsupported('ټ ځ څ ډ ړ ږ ښ ګ ڼ ڪ ڦ ڄ ڃ ٻ ڀ ڏ ڌ ڊ ڍ ڳ ڱ ڻ ٺ ٽ ٿ ڇ'), []);
+  assert.deepEqual(show(band('پښتو')), show(band('پستو')));
+  assert.deepEqual(show(band('ڪراچي')), show(band('كراچي')));
+  // The dal and reh letters never join the letter after them.
+  assert.deepEqual(arabicForms([...'بډب']), ['ini', 'fin', 'iso']);
+  assert.deepEqual(arabicForms([...'بړب']), ['ini', 'fin', 'iso']);
+});

@@ -116,10 +116,24 @@ export const ARABIC = {
   'ێ': pair(S.tooth, S.yaIso),
   'ە': all(S.hehIso),
   'ۃ': all(S.hehIso),
+
+  // Pashto and Sindhi letters, by their rasm like the others: the teh, beh and
+  // noon shapes (ټ ٻ ڀ ٺ ٽ ٿ, and ڻ ڼ, which are noon), the hah shape (ځ څ ڄ ڃ
+  // ڇ), dal (ډ ڊ ڌ ڍ ڏ), reh (ړ ږ), seen (ښ), kaf (ګ ڪ ڳ ڱ) and feh (ڦ).
+  ...Object.fromEntries([
+    ...[...'ټٻڀٺٽٿ'].map((c) => [c, pair(S.tooth, S.baIso)]),
+    ...[...'ڻڼ'].map((c) => [c, pair(S.tooth, S.nunIso)]),
+    ...[...'ځڅڄڃڇ'].map((c) => [c, pair(S.haIni, S.haIso)]),
+    ...[...'ډڊڌڍڏ'].map((c) => [c, all(S.dal)]),
+    ...[...'ړږ'].map((c) => [c, all(S.ra)]),
+    ['ښ', pair(S.sinIni, S.sinIso)],
+    ...[...'ګڪڳڱ'].map((c) => [c, pair(S.kafIni, S.kafIso)]),
+    ['ڦ', pair(S.faIni, S.faIso)],
+  ]),
 };
 
 // Letters that never connect to the following letter.
-export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۓۆۇۈۋۉۍڕەۃ', 'لا']);
+export const RIGHT_JOINING = new Set([...'اأإآٱدذرزوؤةژڈڑۀےۓۆۇۈۋۉۍڕەۃډڊڌڍڏړږ', 'لا']);
 export const NON_JOINING = new Set(['ء']);
 
 // ---------------------------------------------------------------- Latin & digits

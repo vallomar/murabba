@@ -43,7 +43,7 @@ is real vector art you can put on a logo, a t-shirt, a mosque poster, a wedding 
 
 ## Features
 
-- ✍️ **Real Arabic shaping.** Contextual letter forms (initial, medial, final, isolated), the لا ligature, right-to-left layout, and mixed Arabic + Latin text. Persian, Urdu, Kurdish and Maghrebi (Hassaniya, Darija) letters work too.
+- ✍️ **Real Arabic shaping.** Contextual letter forms (initial, medial, final, isolated), the لا ligature, right-to-left layout, and mixed Arabic + Latin text. Persian, Urdu, Kurdish, Pashto, Sindhi and Maghrebi (Hassaniya, Darija) letters work too.
 - 🔣 **Digits and punctuation.** Latin, Arabic-Indic and Persian digits, `! ? ¡ ¿ ؟ ، ؛ : · • ' " …`, dashes, brackets, `<>`, `«»` `‹›`, `°`, `& @ # % + = / × ÷ _ \ | ^ ~` `$ € £ ¥` and `© ® ™`, so a brand, a handle or a year is drawn whole. Brackets and quotes turn round in Arabic text, as they do in print. Anything without a glyph is named, never dropped silently.
 - 🪄 **Automatic kashida.** Joins are stretched the way a calligrapher would, so short words still fill the square.
 - 🌀 **Recursive compositions.** The word spirals into smaller copies of itself down to a concentric-square centre.
@@ -137,6 +137,7 @@ a laser cutter, Minecraft blocks or an LED matrix.
 
 - [x] Persian and Urdu letters (پ چ ژ گ ی ٹ ڈ ڑ ں ہ ے ۓ ۂ)
 - [x] Kurdish, Uyghur and Maghrebi letters (ڵ ڕ ێ ە ۆ ۇ ڭ ݣ ڨ ڢ)
+- [x] Pashto and Sindhi letters (ټ ځ څ ډ ړ ږ ښ ګ ڼ ڪ ڦ ٻ ڄ ڊ ڳ ڻ)
 - [x] Punctuation, brackets and symbols, mirrored in Arabic text
 - [ ] Optional dots (*i'jam*)
 - [ ] Spiral and eight-point-star layouts
