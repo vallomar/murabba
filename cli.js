@@ -39,7 +39,7 @@ const text = word === '-' ? readStdin() : word;
 
 const USAGE = `usage: murabba "<word>"|- [--layout square|band|mirror|tile] [--theme ${Object.keys(THEMES).join('|')}]
                 [--style ${STYLES.join('|')}] [--depth 1-5] [--kashida N] [--no-frame] [--transparent] [--animate] [--px 1024] [--margin N]
-                [--bg #hex] [--color #hex] [--title "name"|--no-title] [--out|-o file.svg]
+                [--bg #hex|hex] [--color #hex|hex] [--title "name"|--no-title] [--out|-o file.svg]
                 (any value option also works as --name=value, e.g. --theme=neon)
        echo "<word>" | murabba - [options]   (read the word from stdin)
        murabba --list-themes | --list-styles | --list-layouts
@@ -109,7 +109,9 @@ for (const a of args) {
 args.forEach((a, i) => {
   const next = args[i + 1];
   if (a.startsWith('--') && VALUE_OPTS.includes(a.slice(2)) && (next === undefined || next.trim() === '' || next.startsWith('--'))) {
-    fail(`${a} needs a value (see murabba --help)`);
+    // `--bg #fff` typed without quotes loses its value to the shell.
+    const colour = ['--bg', '--color'].includes(a) ? ` (an unquoted # starts a shell comment: write ${a} '#fff' or ${a} fff)` : '';
+    fail(`${a} needs a value${colour} (see murabba --help)`);
   }
 });
 const oneOf = (name, value, allowed) => {
@@ -133,10 +135,13 @@ const marginOpt = opt('margin');
 if (marginOpt !== undefined && !(/^\d+$/.test(marginOpt) && Number(marginOpt) <= 100)) fail('--margin must be a whole number of cells from 0 to 100');
 const margin = marginOpt === undefined ? undefined : Number(marginOpt);
 // --bg and --color replace the theme's background and ink with your own colours.
+// An unquoted # starts a shell comment (`--bg #fff` reaches murabba as `--bg`
+// alone), so the # may be left out: `--bg fff` and `--bg 0d2252` work too.
 const hex = (name) => {
   const v = opt(name);
-  if (v !== undefined && !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) fail(`--${name} must be a hex colour such as #0d2252 or #fff`);
-  return v;
+  if (v === undefined) return v;
+  if (!/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v)) fail(`--${name} must be a hex colour such as #0d2252 or #fff`);
+  return v.startsWith('#') ? v : '#' + v;
 };
 const bg = hex('bg'), color = hex('color');
 const base = THEMES[theme];

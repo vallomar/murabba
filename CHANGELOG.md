@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `--bg #fff` typed without quotes lost its colour, because the shell reads an unquoted `#` as the start of a comment, and the CLI only said `--bg needs a value`. `--bg` and `--color` now take the hex without the `#` (`--bg fff`), and the message says to quote it or leave the `#` out.
 - Letters with a stroke through them (`Ł` `Ø` `Đ` `Ħ` `Ŧ`) were left out, since they have no accent to strip, so `Łódź` came out as ODZ; they now use their base letter (LODZ, ORESUND, DORDE). The Icelandic `Þ` and `ð` are drawn as TH and D, so `Þór` is THOR.
 - An option given twice (`--theme neon --theme mono`, as when a shell alias sets one and you type another) used its first value; it now takes the last one, as most commands do.
 - `--out` into a folder that does not exist, or naming a folder, failed with a bare `ENOENT` or `EISDIR`; it now says the folder does not exist, or asks for a file name such as `out/logo.svg`.

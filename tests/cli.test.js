@@ -260,7 +260,16 @@ test('cli --bg and --color replace the theme colours', () => {
   const only = run('KUFI', '--theme', 'ink', '--bg', '#fff');
   assert.match(only.stdout, /fill="#fff"/);
   assert.match(only.stdout, /fill="#1c1917"/);
-  for (const bad of ['red', '#12345', 'url(x)', '#ggg']) {
+  // the # may be left out, since an unquoted # starts a shell comment
+  const bare = run('KUFI', '--theme', 'ink', '--bg', '102030', '--color=FC0');
+  assert.equal(bare.status, 0, bare.stderr);
+  assert.match(bare.stdout, /fill="#102030"/);
+  assert.match(bare.stdout, /fill="#FC0"/);
+  // what the shell leaves of `--bg #fff`: a hint, not only "needs a value"
+  const lost = run('KUFI', '--bg');
+  assert.equal(lost.status, 1);
+  assert.match(lost.stderr, /--bg needs a value \(an unquoted # starts a shell comment/);
+  for (const bad of ['red', '#12345', 'url(x)', '#ggg', '##fff', 'fffff']) {
     const e = run('KUFI', '--color', bad);
     assert.equal(e.status, 1, bad);
     assert.match(e.stderr, /--color must be a hex colour/);
