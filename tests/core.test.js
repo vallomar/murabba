@@ -345,6 +345,16 @@ test('ß, Œ, Æ and the Latin ligatures are drawn as the letters they stand for
   assert.deepEqual(show(band('ﬃ')), show(band('FFI')));
 });
 
+test('letters with a stroke (Ł Ø Đ Ħ Ŧ) use their base letter, and Þ ð are TH and D', () => {
+  assert.deepEqual(unsupported('Łódź Øresund Đorđe Ħamrun Ŧ ø ł ħ ŧ Þór Ðð þ'), []);
+  assert.deepEqual(show(band('Łódź')), show(band('LODZ')));
+  assert.deepEqual(show(band('Øresund')), show(band('ORESUND')));
+  assert.deepEqual(show(band('Đorđe')), show(band('DORDE')));
+  assert.deepEqual(show(band('Ħamrun')), show(band('HAMRUN')));
+  assert.deepEqual(show(band('Þór')), show(band('THOR')));
+  assert.deepEqual(show(band('Óðinn')), show(band('ODINN')));
+});
+
 test('full-width letters, digits and marks are drawn like the ordinary ones', () => {
   assert.deepEqual(unsupported('ＫＵＦＩ　２０２６！'), []);
   assert.deepEqual(show(band('ＫＵＦＩ')), show(band('KUFI')));

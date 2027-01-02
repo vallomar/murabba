@@ -22,7 +22,15 @@ export const ZWNJ = '\u200C';
 // Latin letters written as two: the German ß is SS in capitals (STRASSE), Œ and
 // Æ are O+E and A+E, and the typographic ligatures (ﬁ ﬂ ﬀ ﬃ ﬄ ﬅ ﬆ) that
 // word processors and PDFs put in English text fall apart under NFKC.
-const LATIN_PAIRS = { 'ß': 'ss', 'ẞ': 'SS', 'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE' };
+// Letters with a stroke through them (Polish Ł, Danish Ø, Croatian Đ, Maltese
+// Ħ, Sámi Ŧ) have no accent to strip under NFD, so they are named here with
+// their base letter: Łódź is drawn as LODZ, not ÓDŹ. Icelandic Þ and ð are
+// written TH and D in English (Þór is Thor).
+const LATIN_PAIRS = {
+  'ß': 'ss', 'ẞ': 'SS', 'œ': 'oe', 'Œ': 'OE', 'æ': 'ae', 'Æ': 'AE',
+  'Ł': 'L', 'ł': 'l', 'Ø': 'O', 'ø': 'o', 'Đ': 'D', 'đ': 'd', 'Ħ': 'H', 'ħ': 'h', 'Ŧ': 'T', 'ŧ': 't',
+  'Ð': 'D', 'ð': 'd', 'Þ': 'TH', 'þ': 'th',
+};
 const LATIN_LIGATURES = /[\uFB00-\uFB06]/g;
 // Full-width letters, digits and marks (ＡＢＣ１２３！), typed with a Chinese,
 // Japanese or Korean keyboard, and the full-width space, are the ordinary ones under NFKC.
@@ -41,7 +49,7 @@ export function tokenize(text) {
     .replace(FULL_WIDTH, (c) => c.normalize('NFKC'))
     .replace(LETTERLIKE, (c) => c.normalize('NFKC'))
     .replace(DIGIT_FORMS, (c) => c.normalize('NFKC'))
-    .replace(/[ßẞœŒæÆ]/g, (c) => LATIN_PAIRS[c]);
+    .replace(/[ßẞœŒæÆŁłØøĐđĦħŦŧÐðÞþ]/g, (c) => LATIN_PAIRS[c]);
   const chars = [...plain.normalize('NFC').replace(DIACRITICS, '').replace(INVISIBLE, '')];
   const out = [];
   for (let i = 0; i < chars.length; i++) {
