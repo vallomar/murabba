@@ -34,6 +34,8 @@ function readHash() {
 function writeHash() {
   const p = new URLSearchParams({ t: state.text, l: state.layout, d: state.depth, k: state.kashida,
     th: state.theme, s: state.style, f: state.frame ? 1 : 0 });
+  // The animation is on unless the link says a=0, so links made before it keep working.
+  if (!state.animate) p.set('a', 0);
   if (state.lang !== 'en') p.set('lang', state.lang);
   history.replaceState(null, '', '#' + p.toString());
 }
@@ -152,6 +154,7 @@ function init() {
   $('depth').value = state.depth;
   $('kashida').value = state.kashida;
   $('frame').checked = state.frame;
+  $('animate').checked = state.animate;
 
   $('text').addEventListener('input', (e) => { state.text = e.target.value; schedule(); });
   $('depth').addEventListener('input', (e) => { state.depth = +e.target.value; schedule(); });

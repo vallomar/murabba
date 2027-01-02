@@ -29,8 +29,10 @@ export function readState(hash, state) {
   if (p.has('k')) next.kashida = intIn(p.get('k'), KASHIDA) ?? next.kashida;
   if (Object.hasOwn(THEMES, p.get('th') ?? '')) next.theme = p.get('th');
   if (STYLES.includes(p.get('s'))) next.style = p.get('s');
-  // f=0 or f=false turns the frame off; anything else keeps it on.
-  if (p.has('f')) next.frame = !['0', 'false', 'off', 'no'].includes(p.get('f').toLowerCase());
+  // f=0 or f=false turns the frame off, and a=0 the animation; anything else keeps it on.
+  const on = (key) => !['0', 'false', 'off', 'no'].includes(p.get(key).toLowerCase());
+  if (p.has('f')) next.frame = on('f');
+  if (p.has('a')) next.animate = on('a');
   if (LANGS.includes(p.get('lang'))) next.lang = p.get('lang');
   return next;
 }

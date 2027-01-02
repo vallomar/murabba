@@ -39,3 +39,10 @@ test('f=false and f=off also turn the frame off', () => {
   for (const v of ['0', 'false', 'FALSE', 'off', 'no']) assert.equal(readState('f=' + v, base).frame, false, v);
   assert.equal(readState('f=1', base).frame, true);
 });
+
+test('a=0 in a link turns the animation off, and links without it keep it on', () => {
+  const anim = { ...base, animate: true };
+  for (const v of ['0', 'false', 'off']) assert.equal(readState('a=' + v, anim).animate, false, v);
+  assert.equal(readState('a=1', { ...base, animate: false }).animate, true);
+  assert.equal(readState('t=KUFI', anim).animate, true);
+});
