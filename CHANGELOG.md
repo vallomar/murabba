@@ -38,6 +38,7 @@
 - The CLI no longer ignores the word when it comes right after a switch such as `--animate` or `--no-frame`.
 
 ### Added
+- The per mille sign `‰` and the Arabic `؉` (`5‰`), and the Arabic star `٭`, which marks footnotes and separates headings, drawn as an asterisk.
 - The dotless letters `ٮ` `ڡ` `ٯ`, as the earliest Kufic Qurans and the Maghrebi hand write beh, feh and qaf, drawn with the rasm of `ب` `ف` `ق`.
 - Superscript and subscript digits (`m²`, `km³`, `H₂O`, `CO₂`) and the fraction characters `½ ¼ ¾ ⅓ ⅛` are drawn as ordinary digits, and fractions as `1/2`; they used to be left out, so `H₂O` came out as HO.
 - Pashto and Sindhi letters (`ټ ځ څ ډ ړ ږ ښ ګ ڼ` and `ٻ ڀ ٺ ٽ ٿ ڄ ڃ ڇ ڊ ڌ ڍ ڏ ڪ ڳ ڱ ڻ ڦ`), each drawn with the rasm of its base letter, so a word such as `پښتو` or `ڪراچي` is drawn whole; they used to be left out.

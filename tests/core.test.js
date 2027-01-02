@@ -535,3 +535,11 @@ test('the dotless beh, feh and qaf (ٮ ڡ ٯ) are drawn with the rasm of ب ف �
   assert.deepEqual(show(band('ڡڡڡ')), show(band('ففف')));
   assert.deepEqual(show(band('ٯٯٯ')), show(band('ققق')));
 });
+
+test('the per mille signs ‰ ؉ and the Arabic star ٭ are drawn', () => {
+  assert.deepEqual(unsupported('5‰ ٥؉ ٭عمر٭'), []);
+  assert.deepEqual(show(band('؉')), show(band('‰')));
+  assert.notDeepEqual(show(band('‰')), show(band('%')));
+  assert.ok(band('‰').w > band('%').w, '‰ is % with one more square');
+  assert.deepEqual(show(band('٭')), show(band('*')));
+});

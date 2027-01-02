@@ -261,6 +261,10 @@ LATIN['@'] = T('#####', '#...#', '#.###', '#.#.#', '#.###', '#....', '#####');
 LATIN['#'] = T('.#.#.', '#####', '.#.#.', '#####', '.#.#.', '.....');
 LATIN['%'] = T('##..#', '##..#', '...#.', '..#..', '.#...', '#..##', '#..##');
 LATIN['٪'] = LATIN['%'];
+// The per mille sign ‰ (a rate such as 5‰) is % with a second small square at
+// the bottom; the Arabic per mille ؉ is the same sign.
+LATIN['‰'] = T('##..#...', '##..#...', '...#....', '..#.....', '.#......', '#..##.##', '#..##.##');
+LATIN['؉'] = LATIN['‰'];
 LATIN['+'] = T('.#.', '###', '.#.', '...', '...');
 LATIN['='] = T('###', '...', '###', '...', '...');
 LATIN['/'] = T('..#', '..#', '.#.', '.#.', '.#.', '#..', '#..');
@@ -272,6 +276,9 @@ LATIN['∕'] = LATIN['/'];
 LATIN['×'] = T('#.#', '.#.', '#.#', '...', '...');
 LATIN['÷'] = T('.#.', '...', '###', '...', '.#.', '...');
 LATIN['*'] = T('#.#', '.#.', '#.#', '...', '...', '...', '...');
+// The Arabic five-pointed star ٭, which marks a footnote or separates verses
+// and headings in Arabic text, is drawn as the asterisk.
+LATIN['٭'] = LATIN['*'];
 // The last printable ASCII marks, so any text typed on a keyboard is drawn whole:
 // the underscore of handles and file names (@omar_dev) is a four-cell bar on the
 // baseline, a cell longer than the hyphen; the backslash is / turned round; the
