@@ -528,3 +528,10 @@ test('superscript and subscript digits and fractions are drawn as ordinary digit
   assert.deepEqual(show(band('½')), show(band('1/2')));
   assert.deepEqual(tokenize('CO₂'), ['C', 'O', '2']);
 });
+
+test('the dotless beh, feh and qaf (ٮ ڡ ٯ) are drawn with the rasm of ب ف ق', () => {
+  assert.deepEqual(unsupported('ٮ ڡ ٯ'), []);
+  assert.deepEqual(show(band('ٮٮٮ')), show(band('ببب')));
+  assert.deepEqual(show(band('ڡڡڡ')), show(band('ففف')));
+  assert.deepEqual(show(band('ٯٯٯ')), show(band('ققق')));
+});

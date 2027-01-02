@@ -138,7 +138,9 @@ a laser cutter, Minecraft blocks or an LED matrix.
 - [x] Persian and Urdu letters (پ چ ژ گ ی ٹ ڈ ڑ ں ہ ے ۓ ۂ)
 - [x] Kurdish, Uyghur and Maghrebi letters (ڵ ڕ ێ ە ۆ ۇ ڭ ݣ ڨ ڢ)
 - [x] Pashto and Sindhi letters (ټ ځ څ ډ ړ ږ ښ ګ ڼ ڪ ڦ ٻ ڄ ڊ ڳ ڻ)
+- [x] The dotless letters of early Kufic (ٮ ڡ ٯ)
 - [x] Punctuation, brackets and symbols, mirrored in Arabic text
+- [x] Latin letters with accents or a stroke (é ñ ö Ł Ø Đ) and Icelandic Þ ð
 - [ ] Optional dots (*i'jam*)
 - [ ] Spiral and eight-point-star layouts
 - [ ] Hand-tune glyphs in an in-browser grid editor

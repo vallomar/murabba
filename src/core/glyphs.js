@@ -130,6 +130,14 @@ export const ARABIC = {
     ...[...'ګڪڳڱ'].map((c) => [c, pair(S.kafIni, S.kafIso)]),
     ['ڦ', pair(S.faIni, S.faIso)],
   ]),
+
+  // The dotless letters ٮ (beh), ڡ (feh) and ٯ (qaf), as the earliest Kufic
+  // Qurans wrote every letter, before dots were added; the Maghrebi hand still
+  // writes a final qaf and feh without them. Dots are never drawn here, so each
+  // is the rasm of its dotted letter.
+  'ٮ': pair(S.tooth, S.baIso),
+  'ڡ': pair(S.faIni, S.faIso),
+  'ٯ': pair(S.faIni, S.qafIso),
 };
 
 // Letters that never connect to the following letter.
